@@ -105,14 +105,14 @@ namespace SilkySouls3
             var itemTab = new ItemTab(itemViewModel);
             var settingsTab = new SettingsTab(settingsViewModel);
 
-            MainTabControl.Items.Add(new TabItem { Header = "Player", Content = playerTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Travel", Content = travelTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Enemies", Content = enemyTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Target", Content = targetTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Utility", Content = utilityTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Event", Content = eventTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Items", Content = itemTab });
-            MainTabControl.Items.Add(new TabItem { Header = "Settings", Content = settingsTab });
+            MainTabControl.Items.Add(new TabItem { Header = "玩家", Content = playerTab });
+            MainTabControl.Items.Add(new TabItem { Header = "传送", Content = travelTab });
+            MainTabControl.Items.Add(new TabItem { Header = "敌人", Content = enemyTab });
+            MainTabControl.Items.Add(new TabItem { Header = "目标", Content = targetTab });
+            MainTabControl.Items.Add(new TabItem { Header = "实用", Content = utilityTab });
+            MainTabControl.Items.Add(new TabItem { Header = "事件", Content = eventTab });
+            MainTabControl.Items.Add(new TabItem { Header = "物品", Content = itemTab });
+            MainTabControl.Items.Add(new TabItem { Header = "设置", Content = settingsTab });
 
             settingsViewModel.ApplyStartUpOptions();
 
@@ -192,7 +192,7 @@ namespace SilkySouls3
 
         private void OnAttached()
         {
-            IsAttachedText.Text = "Attached to game";
+            IsAttachedText.Text = "已连接到游戏";
             IsAttachedText.Foreground = (SolidColorBrush)Application.Current.Resources["AttachedBrush"];
             LaunchGameButton.IsEnabled = false;
 
@@ -209,7 +209,7 @@ namespace SilkySouls3
             _appliedOneTimeFeatures = false;
             _stateService.Publish(State.NotLoaded);
             _stateService.Publish(State.Detached);
-            IsAttachedText.Text = "Not attached";
+            IsAttachedText.Text = "未连接";
             IsAttachedText.Foreground = (SolidColorBrush)Application.Current.Resources["NotAttachedBrush"];
             LaunchGameButton.IsEnabled = true;
         }
