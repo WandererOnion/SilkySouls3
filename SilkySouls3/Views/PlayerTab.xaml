@@ -26,7 +26,7 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Health:" Grid.Column="0" VerticalAlignment="Center" />
+                <TextBlock Text="血量:" Grid.Column="0" VerticalAlignment="Center" />
                 <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="5,0,0,0">
                     <xctk:IntegerUpDown x:Name="HealthUpDown"
                                         Value="{Binding CurrentHp}"
@@ -34,25 +34,25 @@
                                         Width="100"
                                         IsEnabled="{Binding AreOptionsEnabled}"
                                         BorderBrush="#3F3F46" />
-                    <TextBlock Text="{Binding CurrentMaxHp, StringFormat=Max: {0}}"
+                    <TextBlock Text="{Binding CurrentMaxHp, StringFormat=上限: {0}}"
                                VerticalAlignment="Center"
                                Margin="10,0,0,0" />
                     <Button
-                        Content="RTSR"
+                        Content="重置起身"
                         Command="{Binding SetRtsrCommand}"
                         IsEnabled="{Binding AreOptionsEnabled}"
                         Margin="10,0,0,0"
                         Width="60"
                         Height="30" />
                     <Button
-                        Content="Max Hp"
+                        Content="满血"
                         Command="{Binding SetMaxHpCommand}"
                         IsEnabled="{Binding AreOptionsEnabled}"
                         Margin="10,0,0,0"
                         Width="60"
                         Height="30" />
                     <Button
-                        Content="Die"
+                        Content="死亡"
                         Command="{Binding DieCommand}"
                         IsEnabled="{Binding AreOptionsEnabled}"
                         Margin="10,0,0,0"
@@ -67,9 +67,9 @@
                              Text="{Binding CustomHp, UpdateSourceTrigger=PropertyChanged}"
                              IsEnabled="{Binding AreOptionsEnabled}"
                              MaxLength="4"
-                             ToolTip="Absolute (e.g. 545) or percentage (e.g. 40%)"
+                             ToolTip="输入绝对值（如545）或百分比（如40%）"
                              ToolTipService.InitialShowDelay="100" />
-                    <Button Content="Set Custom Hp"
+                    <Button Content="设置自定义血量"
                             Command="{Binding SetCustomHpCommand}"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Margin="5,0,0,0"
@@ -90,12 +90,12 @@
                     </Grid.ColumnDefinitions>
 
                     <UniformGrid Grid.Row="0" Grid.Column="0" Rows="1" Columns="2">
-                        <Button Content="Save Pos 1"
+                        <Button Content="保存位置1"
                                 Command="{Binding SavePositionCommand}" CommandParameter="0"
                                 Margin="0,0,5,5"
                                 IsEnabled="{Binding AreOptionsEnabled}" />
 
-                        <Button Content="Restore Pos 1"
+                        <Button Content="恢复位置1"
                                 Command="{Binding RestorePositionCommand}" CommandParameter="0"
                                 Margin="5,0,0,5">
                             <Button.IsEnabled>
@@ -112,7 +112,7 @@
                                 VerticalAlignment="Center"
                                 Margin="10,0,0,5">
 
-                        <CheckBox Content="Include State"
+                        <CheckBox Content="包含状态"
                                   IsChecked="{Binding IsStateIncluded}" />
 
                         <Border Background="#3498db"
@@ -121,7 +121,7 @@
                                 Height="12"
                                 Margin="5,0,0,0"
                                 VerticalAlignment="Center"
-                                ToolTip="Remembers HP/FP/Stamina when saving position"
+                                ToolTip="保存位置时同时记录血量/专注值/精力"
                                 ToolTipService.InitialShowDelay='100'>
                             <TextBlock Text="i"
                                        Foreground="White"
@@ -133,12 +133,12 @@
                     </StackPanel>
 
                     <UniformGrid Grid.Row="1" Grid.Column="0" Rows="1" Columns="2">
-                        <Button Content="Save Pos 2"
+                        <Button Content="保存位置2"
                                 Command="{Binding SavePositionCommand}" CommandParameter="1"
                                 Margin="0,5,5,0"
                                 IsEnabled="{Binding AreOptionsEnabled}" />
 
-                        <Button Content="Restore Pos 2"
+                        <Button Content="恢复位置2"
                                 Command="{Binding RestorePositionCommand}" CommandParameter="1"
                                 Margin="5,5,0,0">
                             <Button.IsEnabled>
@@ -176,61 +176,61 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0">
-                    <CheckBox Content="No Death"
+                    <CheckBox Content="不会死亡"
                               IsChecked="{Binding IsNoDeathEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="No Damage"
+                    <CheckBox Content="不受伤害"
                               IsChecked="{Binding IsNoDamageEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="Infinite Stamina"
+                    <CheckBox Content="无限精力"
                               IsChecked="{Binding IsInfiniteStaminaEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="No Goods Consume"
+                    <CheckBox Content="不消耗道具"
                               IsChecked="{Binding IsNoGoodsConsumeEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="Infinite FP"
+                    <CheckBox Content="无限专注值"
                               IsChecked="{Binding IsInfiniteFpEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="Infinite Durability"
+                    <CheckBox Content="无限耐久"
                               IsChecked="{Binding IsInfiniteDurabilityEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="One Shot"
+                    <CheckBox Content="一击必杀"
                               IsChecked="{Binding IsOneShotEnabled}"
                               Margin="0,2" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1">
-                    <CheckBox Content="Invisible"
+                    <CheckBox Content="隐形"
                               IsChecked="{Binding IsInvisibleEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="Silent"
+                    <CheckBox Content="无声"
                               IsChecked="{Binding IsSilentEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="No Ammo Consume"
+                    <CheckBox Content="不消耗弹药"
                               IsChecked="{Binding IsNoAmmoConsumeEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="Infinite Poise"
+                    <CheckBox Content="无限韧性"
                               IsChecked="{Binding IsInfinitePoiseEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="No Hit"
+                    <CheckBox Content="不被命中"
                               IsChecked="{Binding IsNoHitEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="Heal Over Time"
+                    <CheckBox Content="持续回血"
                               IsChecked="{Binding IsHotEnabled}"
                               Margin="0,2" />
-                    <CheckBox Content="FP Regen"
+                    <CheckBox Content="专注值回复"
                               IsChecked="{Binding IsFpRegenEnabled}"
                               Margin="0,2" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2">
-                    <CheckBox Content="Disable Roll"
+                    <CheckBox Content="禁用翻滚"
                               IsChecked="{Binding IsNoRollEnabled}"
                               Margin="0,2" />
                 </StackPanel>
             </Grid>
 
-            <TextBlock Grid.Row="3" Text="{Binding SoulLevel, StringFormat='Soul Level: {0}'}" FontWeight="Bold"
+            <TextBlock Grid.Row="3" Text="{Binding SoulLevel, StringFormat='等级: {0}'}" FontWeight="Bold"
                        Margin="0,0,0,5" />
 
             <Grid Grid.Row="4">
@@ -259,7 +259,7 @@
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46"
                                             Tag="Vigor" />
-                        <TextBlock Text="Vigor" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="生命力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -277,7 +277,7 @@
                                             Tag="Attunement"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Attunement" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="持久力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -313,7 +313,7 @@
                                             Tag="Strength"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Strength" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="力气" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -331,7 +331,7 @@
                                             Tag="Dexterity"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Dexterity" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="敏捷" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                 </StackPanel>
@@ -352,7 +352,7 @@
                                             Tag="Intelligence"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Intelligence" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="智力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -370,7 +370,7 @@
                                             Tag="Faith"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Faith" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="信仰" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -388,7 +388,7 @@
                                             Tag="Luck"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Luck" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="运气" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -406,7 +406,7 @@
                                             Tag="Vitality"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Vitality" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="体力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -424,38 +424,38 @@
                                             Tag="Souls"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="Souls" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="灵魂" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
                 </StackPanel>
 
                 <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="2"
                             VerticalAlignment="Top" Margin="15,0,0,0">
-                    <Button Content="Ember"
+                    <Button Content="余火"
                             Height="25" Width="130"
                             FontSize="14"
                             Command="{Binding EmberCommand}"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Margin="0,0,0,10" />
-                    <Button Content="Rest"
+                    <Button Content="休息"
                             Height="25" Width="130"
                             FontSize="14"
                             Command="{Binding RestCommand}"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Margin="0,0,0,10" />
-                    <Button Content="Give 10k Souls"
+                    <Button Content="给予1万灵魂"
                             Command="{Binding GiveSoulsCommand}"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Width="130"
                             Height="25"
                             Margin="0,0,0,10" />
-                    <Button Content="Break Left Weapon"
+                    <Button Content="破坏左手武器"
                             Command="{Binding BreakWeaponCommand}"
                             CommandParameter="-2"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Width="130"
                             Height="25"
                             Margin="0,0,0,5" />
-                    <Button Content="Break Right Weapon"
+                    <Button Content="破坏右手武器"
                             Command="{Binding BreakWeaponCommand}"
                             CommandParameter="-1"
                             IsEnabled="{Binding AreOptionsEnabled}"
@@ -485,7 +485,7 @@
                                        FormatString="F2"
                                        IsEnabled="{Binding AreOptionsEnabled}"
                                        BorderBrush="#3F3F46" />
-                    <TextBlock Text="Player Speed" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    <TextBlock Text="角色速度" VerticalAlignment="Center" Margin="10,0,0,0" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" Margin="0,2" VerticalAlignment="Center">
@@ -497,11 +497,11 @@
                                         Maximum="7"
                                         IsEnabled="{Binding AreOptionsEnabled}"
                                         BorderBrush="#3F3F46" />
-                    <TextBlock Text="New Game" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    <TextBlock Text="周目" VerticalAlignment="Center" Margin="10,0,0,0" />
                 </StackPanel>
                 
                 <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal" Margin="15,2,0,0" VerticalAlignment="Center">
-                    <CheckBox Content="Remember"
+                    <CheckBox Content="记住"
                               IsChecked="{Binding IsRememberSpeedEnabled}"
                               VerticalAlignment="Center" />
                     <Border Background="#3498db"
@@ -509,7 +509,7 @@
                             Width="12" Height="12"
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
-                            ToolTip="Persist non-default player speed across sessions"
+                            ToolTip="跨会话保留非默认角色速度"
                             ToolTipService.InitialShowDelay="100">
                         <TextBlock Text="i" Foreground="White"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -518,7 +518,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" Margin="15,2,0,0" VerticalAlignment="Center">
-                    <CheckBox Content="Auto NG+7"
+                    <CheckBox Content="自动8周目"
                               IsChecked="{Binding IsAutoSetNewGameSevenEnabled}"
                               VerticalAlignment="Center" />
                     <Border Background="#3498db"
@@ -526,7 +526,7 @@
                             Width="12" Height="12"
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
-                            ToolTip="Automatically sets the game to New Game+7 when starting a new game"
+                            ToolTip="新开周目时自动设为8周目"
                             ToolTipService.InitialShowDelay='100'>
                         <TextBlock Text="i" Foreground="White"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -536,7 +536,7 @@
                 
                     <StackPanel Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"
                                 Margin="20,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Current Animation:" Margin="0,0,0,4" />
+                        <TextBlock Text="当前动作:" Margin="0,0,0,4" />
                         <TextBlock Text="{Binding CurrentAnimation}" Foreground="Gold" />
                     </StackPanel>
                 </Grid>
@@ -550,14 +550,14 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="Special Effect" FontWeight="Bold" Margin="0,0,0,5" />
+                        <TextBlock Text="特殊效果" FontWeight="Bold" Margin="0,0,0,5" />
                         <StackPanel Margin="10,0,0,0">
                             <StackPanel Orientation="Horizontal" Margin="0,2">
                                 <TextBox Text="{Binding ApplySpEffectInput, UpdateSourceTrigger=PropertyChanged}"
                                          Width="80" Height="25" Padding="2,0"
                                          TextAlignment="Center" VerticalContentAlignment="Center"
                                          IsEnabled="{Binding AreOptionsEnabled}" />
-                                <Button Content="Apply"
+                                <Button Content="应用"
                                         Command="{Binding ApplySpEffectCommand}"
                                         IsEnabled="{Binding AreOptionsEnabled}"
                                         Width="60" Height="25" Margin="15,0,0,0" />
@@ -567,7 +567,7 @@
                                          Width="80" Height="25" Padding="2,0"
                                          TextAlignment="Center" VerticalContentAlignment="Center"
                                          IsEnabled="{Binding AreOptionsEnabled}" />
-                                <Button Content="Remove"
+                                <Button Content="移除"
                                         Command="{Binding RemoveSpEffectCommand}"
                                         IsEnabled="{Binding AreOptionsEnabled}"
                                         Width="60" Height="25" Margin="15,0,0,0" />
@@ -575,7 +575,7 @@
                         </StackPanel>
                     </StackPanel>
 
-                    <CheckBox Grid.Column="1" Content="Show Active Special Effects"
+                    <CheckBox Grid.Column="1" Content="显示当前生效的特殊效果"
                               IsChecked="{Binding IsShowActiveSpEffectsEnabled}"
                               Margin="15,0,0,0" VerticalAlignment="Center" />
                 </Grid>
