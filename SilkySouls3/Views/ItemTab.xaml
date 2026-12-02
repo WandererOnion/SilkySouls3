@@ -35,7 +35,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Text="Categories" Margin="0,0,0,5" />
+            <TextBlock Grid.Row="0" Text="分类" Margin="0,0,0,5" />
 
             <ListBox Grid.Row="1"
                      ItemsSource="{Binding Categories}"
@@ -79,7 +79,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="Quantity:"
+                <TextBlock Text="数量："
                            VerticalAlignment="Center"
                            Margin="0,0,5,0" />
                 <xctk:IntegerUpDown Grid.Column="1"
@@ -96,7 +96,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="Upgrade:"
+                <TextBlock Text="强化等级："
                            VerticalAlignment="Center"
                            Margin="0,0,5,0" />
                 <xctk:IntegerUpDown Grid.Column="1"
@@ -109,13 +109,13 @@
             </Grid>
 
             <StackPanel Grid.Row="4" Margin="0,5,0,0">
-                <TextBlock Text="Infusion:" Margin="0,0,0,5" />
+                <TextBlock Text="质变：" Margin="0,0,0,5" />
                 <ComboBox ItemsSource="{Binding InfusionTypes.Keys}"
                           SelectedItem="{Binding SelectedInfusionType}"
                           IsEnabled="{Binding CanInfuse}"
                           Margin="0,0,0,15" />
 
-                <Button Content="Spawn"
+                <Button Content="生成"
                         Command="{Binding SpawnItemCommand}"
                         IsEnabled="{Binding AreOptionsEnabled}"
                         Height="25" />
@@ -129,7 +129,7 @@
                     </Grid.ColumnDefinitions>
 
                     <CheckBox Grid.Column="0"
-                              Content="Spawn weapon at start"
+                              Content="开始游戏时生成武器"
                               IsChecked="{Binding AutoSpawnEnabled}"
                               VerticalAlignment="Center" />
 
@@ -140,7 +140,7 @@
                             Height="12"
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
-                            ToolTip="Automatically spawns the selected weapon when starting a new game."
+                            ToolTip="开始新游戏时自动生成所选武器。"
                             ToolTipService.InitialShowDelay='100'>
                         <TextBlock Text="i"
                                    Foreground="White"
@@ -195,7 +195,7 @@
                                           VerticalAlignment="Center"
                                           Margin="5,0,0,0" />
                             <TextBlock x:Name="placeholderText"
-                                       Text="Search items..."
+                                       Text="搜索物品..."
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Left"
                                        Margin="5,0,0,0"
@@ -325,11 +325,11 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,5,0">
-                        <TextBlock Text="Mass Spawn" FontWeight="Bold" Margin="0,0,0,5" />
+                        <TextBlock Text="批量生成" FontWeight="Bold" Margin="0,0,0,5" />
                         <ComboBox ItemsSource="{Binding Categories}"
                                   SelectedItem="{Binding SelectedMassSpawnCategory}"
                                   Margin="0,0,0,5" />
-                        <Button Content="Mass Spawn"
+                        <Button Content="批量生成"
                                 Command="{Binding MassSpawnCommand}"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Height="25" />
@@ -345,12 +345,12 @@
                             </Grid.ColumnDefinitions>
                 
                             <TextBlock Grid.Column="0" 
-                                       Text="Loadouts" 
+                                       Text="配装方案" 
                                        FontWeight="Bold" 
                                        VerticalAlignment="Center" />
                 
                             <Button Grid.Column="2"
-                                    Content="Create"
+                                    Content="创建"
                                     Command="{Binding ShowCreateLoadoutCommand}"
                                     Height="20"
                                     Padding="8,0" />
@@ -361,7 +361,7 @@
                                   Margin="0,0,0,5">
                         </ComboBox>
             
-                        <Button Content="Spawn Selected Preset"
+                        <Button Content="生成所选预设"
                                 Command="{Binding SpawnLoadoutCommand}"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Height="25" />
