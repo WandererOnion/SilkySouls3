@@ -53,8 +53,8 @@ namespace SilkySouls3.Utilities
                 if (showNoUpdateMessage)
                 {
                     MessageBox.Show(
-                        "Your application is up to date.",
-                        "Update Check",
+                        "当前已是最新版本。",
+                        "检查更新",
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
@@ -63,7 +63,7 @@ namespace SilkySouls3.Utilities
             
             var updateWindow = new Window
             {
-                Title = "Update Available",
+                Title = "发现新版本",
                 Width = 300,
                 Height = 200,
                 WindowStyle = WindowStyle.None,
@@ -85,7 +85,7 @@ namespace SilkySouls3.Utilities
                 Background = (SolidColorBrush)Application.Current.Resources["TitleBarBrush"],
                 Child = new TextBlock
                 {
-                    Text = "Update Available",
+                    Text = "发现新版本",
                     Foreground = (SolidColorBrush)Application.Current.Resources["TextBrush"],
                     Margin = new Thickness(10, 5, 0, 0)
                 }
@@ -95,7 +95,7 @@ namespace SilkySouls3.Utilities
 
             var message = new TextBlock
             {
-                Text = $"A new version (v{webVersion.Major}.{webVersion.Minor}.{webVersion.Build}) is available!\nCurrent version: v{currentVersion.Major}.{currentVersion.Minor}.{currentVersion.Build}",
+                Text = $"发现新版本 (v{webVersion.Major}.{webVersion.Minor}.{webVersion.Build})！\n当前版本：v{currentVersion.Major}.{currentVersion.Minor}.{currentVersion.Build}",
                 Foreground = (SolidColorBrush)Application.Current.Resources["TextBrush"],
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(20, 10, 20, 10),
@@ -106,7 +106,7 @@ namespace SilkySouls3.Utilities
             
             var dontShowCheckbox = new CheckBox
             {
-                Content = "Don't show on app launch",
+                Content = "启动应用时不再提示",
                 Foreground = (SolidColorBrush)Application.Current.Resources["TextBrush"],
                 Margin = new Thickness(20, 5, 20, 0),
                 HorizontalAlignment = HorizontalAlignment.Left,
@@ -126,7 +126,7 @@ namespace SilkySouls3.Utilities
 
             var downloadButton = new Button
             {
-                Content = "Download",
+                Content = "下载",
                 Width = 80,
                 Height = 25,
                 Margin = new Thickness(5)
@@ -149,7 +149,7 @@ namespace SilkySouls3.Utilities
 
             var laterButton = new Button
             {
-                Content = "Later",
+                Content = "稍后",
                 Width = 80,
                 Height = 25,
                 Margin = new Thickness(5)
