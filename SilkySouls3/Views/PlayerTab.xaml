@@ -277,7 +277,7 @@
                                             Tag="Attunement"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="持久力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="集中力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
@@ -295,7 +295,7 @@
                                             Tag="Endurance"
                                             IsEnabled="{Binding AreOptionsEnabled}"
                                             BorderBrush="#3F3F46" />
-                        <TextBlock Text="集中力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <TextBlock Text="持久力" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
 
                     <Grid Margin="0,2">
