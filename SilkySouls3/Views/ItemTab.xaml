@@ -154,12 +154,12 @@
                 <ComboBox ItemsSource="{Binding WeaponList}"
                           SelectedItem="{Binding SelectedAutoSpawnWeapon}"
                           IsEnabled="{Binding AutoSpawnEnabled}"
-                          TextSearch.TextPath="Name"
+                          TextSearch.TextPath="DisplayName"
                           PreviewMouseDown="AutoSpawn_PreviewMouseDown"
                           Margin="0,5,0,0">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Name}" />
+                            <TextBlock Text="{Binding DisplayName}" />
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
@@ -293,7 +293,7 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="1"
                                            Text="{Binding CategoryName}"
                                            Foreground="#888888"
