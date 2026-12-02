@@ -28,20 +28,20 @@
                 CornerRadius="3"
                 Margin="0,0,0,5">
             <StackPanel Margin="10">
-                <TextBlock Text="General" />
+                <TextBlock Text="常规" />
 
                 <StackPanel Margin="0,5,0,0">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,3" VerticalAlignment="Center">
-                        <CheckBox Content="100% Drop"
+                        <CheckBox Content="100%掉落率"
                                   IsChecked="{Binding Is100DropEnabled}"
                                   VerticalAlignment="Center"
                                   Margin="0,0,20,0" />
-                        <Button Content="Break Objects"
+                        <Button Content="破坏物件"
                                 Command="{Binding BreakAllObjectsCommand}"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Padding="5,3"
                                 Margin="0,0,20,0" />
-                        <Button Content="Restore Objects"
+                        <Button Content="还原物件"
                                 Command="{Binding RestoreAllObjectsCommand}"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Padding="5,3"
@@ -59,8 +59,8 @@
                                            FormatString="F2"
                                            IsEnabled="{Binding AreOptionsEnabled}"
                                            BorderBrush="#3F3F46" />
-                        <TextBlock Text="Game Speed" VerticalAlignment="Center" Margin="10,0,20,0" />
-                        <CheckBox Content="Remember Speed"
+                        <TextBlock Text="游戏速度" VerticalAlignment="Center" Margin="10,0,20,0" />
+                        <CheckBox Content="记住速度"
                                   IsChecked="{Binding IsRememberSpeedEnabled}"
                                   VerticalAlignment="Center"/>
                         <Border
@@ -70,7 +70,7 @@
                             Height="12"
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
-                            ToolTip="Remember toggled speed across app restarts"
+                            ToolTip="在应用程序重启后保留已切换的游戏速度。"
                             ToolTipService.InitialShowDelay="100">
                             <TextBlock Text="i"
                                        Foreground="White"
@@ -79,7 +79,7 @@
                                        FontWeight="Bold"
                                        FontSize="10" />
                         </Border>
-                        <CheckBox Content="Freeze World"
+                        <CheckBox Content="冻结世界"
                                   IsChecked="{Binding IsFreezeWorldEnabled}"
                                   Margin="20,0,0,0"
                                   VerticalAlignment="Center"
@@ -91,7 +91,7 @@
                             Height="12"
                             Margin="5,0,0,0"
                             VerticalAlignment="Center"
-                            ToolTip="Advance by frame by pressing square"
+                            ToolTip="按下方块键逐帧推进"
                             ToolTipService.InitialShowDelay="100">
                             <TextBlock Text="i"
                                        Foreground="White"
@@ -103,7 +103,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,10,0,0">
-                        <CheckBox Content="Unlock Fps"
+                        <CheckBox Content="解锁帧率"
                                   IsChecked="{Binding IsDbgFpsEnabled}"
                                   VerticalAlignment="Center"
                                   Margin="0,0,20,0" />
@@ -123,7 +123,7 @@
         </Border>
 
         <TabControl Grid.Row="2" Margin="0,0,0,5">
-            <TabItem Header="No Clip / Camera">
+            <TabItem Header="穿墙 / 摄像机">
                 <Grid Margin="10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -138,7 +138,7 @@
                             Padding="10">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <CheckBox Content="No Clip"
+                                <CheckBox Content="穿墙模式"
                                           IsChecked="{Binding IsNoClipEnabled}"
                                           IsEnabled="{Binding AreOptionsEnabled}"
                                           VerticalAlignment="Center"
@@ -150,7 +150,7 @@
                                     Height="12"
                                     Margin="5,0,0,0"
                                     VerticalAlignment="Center"
-                                    ToolTip="Vertical movement with Ctrl/Space or L2/R2 on controller"
+                                    ToolTip="使用 Ctrl/空格键或手柄 L2/R2 进行垂直移动"
                                     ToolTipService.InitialShowDelay="100">
                                     <TextBlock Text="i"
                                                Foreground="White"
@@ -172,7 +172,7 @@
                                                    FormatString="F2"
                                                    IsEnabled="{Binding IsNoClipEnabled}"
                                                    BorderBrush="#3F3F46" />
-                                <TextBlock Text="Speed" VerticalAlignment="Center" Margin="5,0,0,0" />
+                                <TextBlock Text="速度" VerticalAlignment="Center" Margin="5,0,0,0" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -190,7 +190,7 @@
 
                             <StackPanel Grid.Column="0">
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                    <CheckBox Content="Free Cam"
+                                    <CheckBox Content="自由摄像机"
                                               IsChecked="{Binding IsFreeCamEnabled}"
                                               IsEnabled="{Binding AreOptionsEnabled}"
                                               VerticalAlignment="Center" />
@@ -201,7 +201,7 @@
                                         Height="12"
                                         Margin="5,0,10,0"
                                         VerticalAlignment="Center"
-                                        ToolTip="Only works with controller for now"
+                                        ToolTip="目前仅支持手柄操作"
                                         ToolTipService.InitialShowDelay="100">
                                         <TextBlock Text="i"
                                                    Foreground="White"
@@ -212,7 +212,7 @@
                                     </Border>
                                 </StackPanel>
 
-                                <CheckBox Content="Player Movement"
+                                <CheckBox Content="玩家移动"
                                           IsChecked="{Binding IsPlayerMovementEnabled}"
                                           Margin="0,0,0,5"
                                           VerticalAlignment="Center">
@@ -224,20 +224,20 @@
                                     </CheckBox.IsEnabled>
                                 </CheckBox>
 
-                                <Button Content="Move Free Cam to Player"
+                                <Button Content="将自由摄像机移动到玩家位置"
                                         Command="{Binding MoveCamToPlayerCommand}"
                                         IsEnabled="{Binding IsFreeCamEnabled}"
                                         Padding="5,0"
                                         Margin="0,0,0,5"
                                         HorizontalAlignment="Left" />
-                                <Button Content="Move Player to Free Cam"
+                                <Button Content="将玩家移动到自由摄像机位置"
                                         Command="{Binding MovePlayerToCamCommand}"
                                         IsEnabled="{Binding IsFreeCamEnabled}"
                                         Padding="5,0"
                                         Margin="0,0,0,5"
                                         HorizontalAlignment="Left" />
 
-                                <CheckBox Content="Death Cam"
+                                <CheckBox Content="死亡摄像机"
                                           IsChecked="{Binding IsDeathCamEnabled}"
                                           IsEnabled="{Binding AreOptionsEnabled}"
                                           VerticalAlignment="Center"
@@ -245,7 +245,7 @@
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" HorizontalAlignment="Right">
-                                <CheckBox Content="Increase Camera Vertical limits"
+                                <CheckBox Content="扩大摄像机垂直移动范围"
                                           VerticalAlignment="Center"
                                           IsEnabled="{Binding IsFreeCamEnabled, Converter={StaticResource InverseBooleanConverter}}"
                                           IsChecked="{Binding IsCamVertIncreaseEnabled}"
@@ -263,10 +263,10 @@
                                                        FormatString="F1"
                                                        IsEnabled="{Binding AreOptionsEnabled}"
                                                        BorderBrush="#3F3F46" />
-                                    <TextBlock Text="Field of View" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                    <TextBlock Text="视野范围" VerticalAlignment="Center" Margin="10,0,0,0" />
                                 </StackPanel>
 
-                                <Button Content="Set Default FOV"
+                                <Button Content="设置默认视野范围"
                                         Command="{Binding SetDefaultFovCommand}"
                                         HorizontalAlignment="Right"
                                         Padding="5,2"
@@ -293,7 +293,7 @@
                 CornerRadius="3"
                 Margin="0,0,0,5">
             <StackPanel Margin="10">
-                <TextBlock Text="Rendering" />
+                <TextBlock Text="画面渲染" />
 
                 <Grid Margin="10,5,0,0">
                     <Grid.ColumnDefinitions>
@@ -309,47 +309,47 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <CheckBox Content="Hitbox View"
+                    <CheckBox Content="碰撞箱视图"
                               IsChecked="{Binding IsHitboxEnabled}"
                               Grid.Column="0" Grid.Row="0"
                               Margin="0,2,15,2" />
 
-                    <CheckBox Content="Player Sound View"
+                    <CheckBox Content="玩家声音视图"
                               IsChecked="{Binding IsSoundViewEnabled}"
                               Grid.Column="0" Grid.Row="1"
                               Margin="0,2,15,2" />
 
-                    <CheckBox Content="Collision Mesh 1"
+                    <CheckBox Content="碰撞网格 1"
                               IsChecked="{Binding IsDrawLowHitEnabled}"
                               Grid.Column="1" Grid.Row="0"
                               Margin="0,2,15,2" />
 
-                    <CheckBox Content="Collision Mesh 2"
+                    <CheckBox Content="碰撞网格 2"
                               IsChecked="{Binding IsDrawHighHitEnabled}"
                               Grid.Column="1" Grid.Row="1"
                               Margin="0,2,15,2" />
 
-                    <CheckBox Content="Character Mesh"
+                    <CheckBox Content="角色网格"
                               IsChecked="{Binding IsDrawChrRagdollEnabled}"
                               Grid.Column="1" Grid.Row="2"
                               Margin="0,2,15,2" />
 
-                    <CheckBox Content="Hide Map"
+                    <CheckBox Content="隐藏地图"
                               IsChecked="{Binding IsHideMapEnabled}"
                               Grid.Column="2" Grid.Row="0"
                               Margin="0,2" />
 
-                    <CheckBox Content="Hide Objects"
+                    <CheckBox Content="隐藏物件"
                               IsChecked="{Binding IsHideObjectsEnabled}"
                               Grid.Column="2" Grid.Row="1"
                               Margin="0,2" />
 
-                    <CheckBox Content="Hide Characters"
+                    <CheckBox Content="隐藏角色"
                               IsChecked="{Binding IsHideCharactersEnabled}"
                               Grid.Column="2" Grid.Row="2"
                               Margin="0,2" />
 
-                    <CheckBox Content="Hide Sfx"
+                    <CheckBox Content="隐藏特效"
                               IsChecked="{Binding IsHideSfxEnabled}"
                               Grid.Column="2" Grid.Row="3"
                               Margin="0,2" />
@@ -363,51 +363,51 @@
                 CornerRadius="3"
                 Margin="0,0,0,5">
             <TabControl Padding="10">
-                <TabItem Header="Menus">
+                <TabItem Header="菜单">
                     <WrapPanel HorizontalAlignment="Center">
-                        <Button Content="Travel"
+                        <Button Content="传送"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding TravelCommand}"
                                 Width="80"
                                 Height="24"
                                 Margin="3" />
 
-                        <Button Content="Level Up"
+                        <Button Content="升级"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding LevelUpCommand}"
                                 Width="80"
                                 Height="24"
                                 Margin="3" />
 
-                        <Button Content="Upgrade"
+                        <Button Content="强化"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding ReinforceWeaponCommand}"
                                 Height="24"
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Repair"
+                        <Button Content="修理"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding RepairCommand}"
                                 Height="24"
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Infuse"
+                        <Button Content="质变"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding InfuseWeaponCommand}"
                                 Height="24"
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Allot Estus"
+                        <Button Content="分配原素瓶"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Height="24"
                                 Command="{Binding AllotEstusCommand}"
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Attunement"
+                        <Button Content="记忆法术"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Height="24"
                                 Command="{Binding AttunementCommand}"
@@ -416,9 +416,9 @@
                     </WrapPanel>
                 </TabItem>
 
-                <TabItem Header="Shops">
+                <TabItem Header="商店">
                     <WrapPanel HorizontalAlignment="Center">
-                        <Button Content="Handmaid"
+                        <Button Content="侍女"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.ShrineMaiden}"
@@ -426,7 +426,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Greirat"
+                        <Button Content="葛雷瑞特"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.Greirat}"
@@ -434,7 +434,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Patches"
+                        <Button Content="帕奇"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.Patches}"
@@ -442,7 +442,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Orbeck"
+                        <Button Content="欧贝克"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.Orbeck}"
@@ -450,7 +450,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Cornyx"
+                        <Button Content="柯弦"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.Cornyx}"
@@ -458,7 +458,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Karla"
+                        <Button Content="卡露拉"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.Karla}"
@@ -466,7 +466,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <Button Content="Transpose"
+                        <Button Content="灵魂炼成"
                                 IsEnabled="{Binding AreOptionsEnabled}"
                                 Command="{Binding OpenShopCommand}"
                                 CommandParameter="{x:Static gameIds:ShopParams.Transpose}"
@@ -474,7 +474,7 @@
                                 Width="80"
                                 Margin="3" />
 
-                        <CheckBox Content="Access full shop lineup"
+                        <CheckBox Content="访问完整商店商品列表"
                                   IsChecked="{Binding IsFullLineUpEnabled}"
                                   VerticalAlignment="Center"
                                   Height="24"
