@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         mc:Ignorable="d"
-        Title="Message"
+        Title="提示"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         SizeToContent="Height"
@@ -36,7 +36,7 @@
                     CornerRadius="3,3,0,0"
                     MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <TextBlock x:Name="TitleText"
-                           Text="Message" 
+                           Text="提示" 
                            Foreground="White" 
                            FontWeight="SemiBold"
                            Margin="10,6"/>
@@ -55,7 +55,7 @@
             Margin="10,5,10,10">
     
     <Button x:Name="YesButton" 
-            Content="Yes" 
+            Content="是" 
             Width="75" 
             Height="26"
             Margin="0,0,8,0"
@@ -63,7 +63,7 @@
             Visibility="Collapsed"/>
     
     <Button x:Name="NoButton" 
-            Content="No" 
+            Content="否" 
             Width="75" 
             Height="26"
             Margin="0,0,8,0"
@@ -71,14 +71,14 @@
             Visibility="Collapsed"/>
     
     <Button x:Name="OkButton" 
-            Content="OK" 
+            Content="确定" 
             Width="75" 
             Height="26"
             Margin="0,0,8,0"
             Click="OkButton_Click"/>
     
     <Button x:Name="CancelButton" 
-            Content="Cancel" 
+            Content="取消" 
             Width="75" 
             Height="26"
             Click="CancelButton_Click"
