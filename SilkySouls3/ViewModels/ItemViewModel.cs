@@ -63,6 +63,10 @@ namespace SilkySouls3.ViewModels
             { "Hollow", 1500 }
         };
 
+        public ObservableCollection<InfusionOption> InfusionOptions =>
+            new ObservableCollection<InfusionOption>(
+                InfusionTypes.Keys.Select(name => new InfusionOption { Name = name }));
+
         private bool _areOptionsEnabled;
 
         public bool AreOptionsEnabled

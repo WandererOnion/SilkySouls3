@@ -309,6 +309,11 @@ namespace SilkySouls3.Views
 
         public Dictionary<string, int> InfusionTypes => _infusionTypes;
 
+        public ObservableCollection<InfusionOption> InfusionOptions =>
+            new ObservableCollection<InfusionOption>(
+                (_infusionTypes ?? new Dictionary<string, int>()).Keys
+                    .Select(name => new InfusionOption { Name = name }));
+
 
         private string GetDisplayNameForItem(string itemName)
         {

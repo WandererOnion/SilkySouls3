@@ -2,11 +2,43 @@
 
 namespace SilkySouls3.Models
 {
+    public class InfusionOption
+    {
+        public string Name { get; set; }
+
+        public string DisplayName => GetDisplayName(Name);
+
+        public static string GetDisplayName(string name)
+        {
+            return name switch
+            {
+                "Normal" => "无质变",
+                "Heavy" => "厚重",
+                "Sharp" => "锋利",
+                "Refined" => "熟练",
+                "Simple" => "愚人",
+                "Crystal" => "结晶",
+                "Fire" => "火焰",
+                "Chaos" => "混沌",
+                "Lightning" => "雷电",
+                "Deep" => "幽邃",
+                "Dark" => "暗",
+                "Poison" => "毒",
+                "Blood" => "血",
+                "Raw" => "粗制",
+                "Blessed" => "祝福",
+                "Hollow" => "游魂",
+                _ => name
+            };
+        }
+    }
+
     public class ItemTemplate
     {
         public string ItemName { get; set; }
         public string DisplayName { get; set; }
         public string Infusion { get; set; } = "Normal";
+        public string DisplayInfusion => InfusionOption.GetDisplayName(Infusion);
         public int Upgrade { get; set; }
         public int Quantity { get; set; } = 1; 
     }

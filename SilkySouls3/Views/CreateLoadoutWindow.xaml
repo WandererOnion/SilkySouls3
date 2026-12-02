@@ -232,8 +232,10 @@
 
                         <StackPanel Grid.Row="4" Margin="0,5,0,0">
                             <TextBlock Text="质变：" Margin="0,0,0,5" />
-                            <ComboBox ItemsSource="{Binding InfusionTypes.Keys}"
-                                      SelectedItem="{Binding SelectedInfusionType}"
+                            <ComboBox ItemsSource="{Binding InfusionOptions}"
+                                      DisplayMemberPath="DisplayName"
+                                      SelectedValuePath="Name"
+                                      SelectedValue="{Binding SelectedInfusionType}"
                                       IsEnabled="{Binding CanInfuse}"
                                       Margin="0,0,0,15" />
 
@@ -404,7 +406,7 @@
                                         </StackPanel>
                                         <StackPanel Grid.Row="1" Orientation="Horizontal"
                                                     Visibility="{Binding Upgrade, Converter={StaticResource GreaterThanZeroVisibilityConverter}}">
-                                            <TextBlock Text="{Binding Infusion}" />
+                                            <TextBlock Text="{Binding DisplayInfusion}" />
                                             <TextBlock Text=" +" />
                                             <TextBlock Text="{Binding Upgrade}" />
                                         </StackPanel>
