@@ -96,6 +96,7 @@ namespace SilkySouls3.Views
                 {
                     foreach (var item in _selectedLoadout.Items)
                     {
+                        item.DisplayName = GetDisplayNameForItem(item.ItemName);
                         _currentLoadoutItems.Add(item);
                     }
                 }
@@ -309,16 +310,32 @@ namespace SilkySouls3.Views
         public Dictionary<string, int> InfusionTypes => _infusionTypes;
 
 
+        private string GetDisplayNameForItem(string itemName)
+        {
+            foreach (var category in _itemsByCategory.Values)
+            {
+                foreach (var item in category)
+                {
+                    if (string.Equals(item.Name, itemName, StringComparison.Ordinal))
+                    {
+                        return string.IsNullOrWhiteSpace(item.DisplayName) ? item.Name : item.DisplayName;
+                    }
+                }
+            }
+
+            return itemName;
+        }
+
         private void ApplyFilter()
         {
             _searchResultsCollection.Clear();
-            var searchTextLower = SearchText.ToLower();
-
             foreach (var category in _itemsByCategory)
             {
                 foreach (var item in category.Value)
                 {
-                    if (item.Name.ToLower().Contains(searchTextLower))
+                    if (item.Name.IndexOf(SearchText, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                        (!string.IsNullOrEmpty(item.DisplayName) &&
+                         item.DisplayName.IndexOf(SearchText, StringComparison.CurrentCultureIgnoreCase) >= 0))
                     {
                         item.CategoryName = category.Key;
                         _searchResultsCollection.Add(item);
@@ -467,6 +484,7 @@ namespace SilkySouls3.Views
             var itemTemplate = new ItemTemplate
             {
                 ItemName = SelectedItem.Name,
+                DisplayName = SelectedItem.DisplayName,
                 Infusion = SelectedInfusionType,
                 Upgrade = SelectedUpgrade,
                 Quantity = SelectedQuantity
