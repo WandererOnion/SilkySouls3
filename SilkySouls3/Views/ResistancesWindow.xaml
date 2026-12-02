@@ -53,11 +53,11 @@
                                 Cursor="Hand"/>
                         <Button Content="◐" Width="24" Height="20" FontSize="14"
                                 Background="Transparent" BorderThickness="0" Foreground="#CCFFFFFF"
-                                Click="CycleOpacity_Click" Cursor="Hand" ToolTip="Opacity" />
+                                Click="CycleOpacity_Click" Cursor="Hand" ToolTip="不透明度" />
                         <Button Content="⚔" Width="24" Height="20" FontSize="10" Padding="3,3,0,0"
                                 Background="Transparent" BorderThickness="0" Foreground="#CCFFFFFF"
                                 Click="ToggleCombatInfo_Click" Cursor="Hand"
-                                ToolTip="Toggle Distance, Last Act and Current Animation" />
+                                ToolTip="切换显示距离、上一个动作和当前动画" />
                     </StackPanel>
 
                     <Button Content="✕" Width="16" Height="16" FontSize="8"
@@ -95,7 +95,7 @@
                 <TextBlock.Effect>
                     <DropShadowEffect ShadowDepth="1" BlurRadius="3" Color="Black" Opacity="0.7" />
                 </TextBlock.Effect>
-                <Run Text="Distance" Foreground="#FF9900" FontSize="12" />
+                <Run Text="距离" Foreground="#FF9900" FontSize="12" />
             </TextBlock>
             <TextBlock Grid.Row="3" HorizontalAlignment="Right" DockPanel.Dock="Right"
                        Visibility="{Binding ShowCombatInfo, Converter={StaticResource BoolToVis}}">
@@ -104,7 +104,7 @@
             </TextBlock>
             <TextBlock Grid.Row="3" HorizontalAlignment="Left" Margin="0,20,0,8"
                        Visibility="{Binding ShowCombatInfo, Converter={StaticResource BoolToVis}}">
-                <Run Text="Last Act" Foreground="#FF9900" FontSize="12" />
+                <Run Text="上一个动作" Foreground="#FF9900" FontSize="12" />
             </TextBlock>
             <TextBlock Grid.Row="3" HorizontalAlignment="Right" Margin="0,20,0,8"
                        Visibility="{Binding ShowCombatInfo, Converter={StaticResource BoolToVis}}">
@@ -112,7 +112,7 @@
             </TextBlock>
             <TextBlock Grid.Row="3" HorizontalAlignment="Left" Margin="0,40,0,8"
                        Visibility="{Binding ShowCombatInfo, Converter={StaticResource BoolToVis}}">
-                <Run Text="Animation" Foreground="#FF9900" FontSize="12" />
+                <Run Text="动画" Foreground="#FF9900" FontSize="12" />
             </TextBlock>
             <TextBlock Grid.Row="3" HorizontalAlignment="Right" Margin="0,40,0,8"
                        Visibility="{Binding ShowCombatInfo, Converter={StaticResource BoolToVis}}">
@@ -123,7 +123,7 @@
             <StackPanel Grid.Row="4" Margin="0,0,0,5"
                         Visibility="{Binding ShowPoise, Converter={StaticResource BoolToVis}}">
                 <DockPanel Margin="0,0,0,2">
-                    <TextBlock Text="Poise" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
+                    <TextBlock Text="韧性" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
                     <TextBlock Foreground="#CCFFFFFF" HorizontalAlignment="Right" FontSize="10" DockPanel.Dock="Right">
                         <Run Text="{Binding CurrentPoise, StringFormat={}{0:F1}, Mode=OneWay}" />
                         <Run Text="/" />
@@ -157,7 +157,7 @@
             <StackPanel Grid.Row="5" Margin="0,0,0,5"
                         Visibility="{Binding ShowBleedAndNotImmune, Converter={StaticResource BoolToVis}}">
                 <DockPanel Margin="0,0,0,2">
-                    <TextBlock Text="Bleed" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
+                    <TextBlock Text="出血" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
                     <TextBlock Foreground="#CCFFFFFF" HorizontalAlignment="Right" FontSize="10"
                                Visibility="{Binding IsBleedImmune, Converter={StaticResource InverseBoolToVis}}"
                                DockPanel.Dock="Right">
@@ -184,7 +184,7 @@
                             </ControlTemplate>
                         </ProgressBar.Template>
                     </ProgressBar>
-                    <TextBlock Text="IMMUNE" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
+                    <TextBlock Text="免疫" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                Visibility="{Binding IsBleedImmune, Converter={StaticResource BoolToVis}}" />
                 </Grid>
@@ -193,7 +193,7 @@
             <StackPanel Grid.Row="6" Margin="0,0,0,5"
                         Visibility="{Binding ShowPoisonAndNotImmune, Converter={StaticResource BoolToVis}}">
                 <DockPanel Margin="0,0,0,2">
-                    <TextBlock Text="Poison" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
+                    <TextBlock Text="中毒" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
                     <TextBlock Foreground="#CCFFFFFF" HorizontalAlignment="Right" FontSize="10"
                                Visibility="{Binding IsPoisonImmune, Converter={StaticResource InverseBoolToVis}}"
                                DockPanel.Dock="Right">
@@ -220,7 +220,7 @@
                             </ControlTemplate>
                         </ProgressBar.Template>
                     </ProgressBar>
-                    <TextBlock Text="IMMUNE" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
+                    <TextBlock Text="免疫" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                Visibility="{Binding IsPoisonImmune, Converter={StaticResource BoolToVis}}" />
                 </Grid>
@@ -229,7 +229,7 @@
             <StackPanel Grid.Row="7" Margin="0,0,0,5"
                         Visibility="{Binding ShowToxicAndNotImmune, Converter={StaticResource BoolToVis}}">
                 <DockPanel Margin="0,0,0,2">
-                    <TextBlock Text="Toxic" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
+                    <TextBlock Text="剧毒" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
                     <TextBlock Foreground="#CCFFFFFF" HorizontalAlignment="Right" FontSize="10"
                                Visibility="{Binding IsToxicImmune, Converter={StaticResource InverseBoolToVis}}"
                                DockPanel.Dock="Right">
@@ -256,7 +256,7 @@
                             </ControlTemplate>
                         </ProgressBar.Template>
                     </ProgressBar>
-                    <TextBlock Text="IMMUNE" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
+                    <TextBlock Text="免疫" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                Visibility="{Binding IsToxicImmune, Converter={StaticResource BoolToVis}}" />
                 </Grid>
@@ -265,7 +265,7 @@
             <StackPanel Grid.Row="8" Margin="0,0,0,0"
                         Visibility="{Binding ShowFrostAndNotImmune, Converter={StaticResource BoolToVis}}">
                 <DockPanel Margin="0,0,0,2">
-                    <TextBlock Text="Frost" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
+                    <TextBlock Text="冻伤" Foreground="#CCFFFFFF" DockPanel.Dock="Left" />
                     <TextBlock Foreground="#CCFFFFFF" HorizontalAlignment="Right" FontSize="10"
                                Visibility="{Binding IsFrostImmune, Converter={StaticResource InverseBoolToVis}}"
                                DockPanel.Dock="Right">
@@ -293,7 +293,7 @@
                             </ControlTemplate>
                         </ProgressBar.Template>
                     </ProgressBar>
-                    <TextBlock Text="IMMUNE" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
+                    <TextBlock Text="免疫" Foreground="#CCFFFFFF" FontSize="8" FontWeight="Bold"
                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                Visibility="{Binding IsFrostImmune, Converter={StaticResource BoolToVis}}" />
                 </Grid>
