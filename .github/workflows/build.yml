@@ -2,7 +2,7 @@ name: Build SilkySouls3
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, zh-cn-boss-revives ]
   workflow_dispatch:
 
 jobs:
