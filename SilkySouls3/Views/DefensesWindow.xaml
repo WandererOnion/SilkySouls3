@@ -39,7 +39,7 @@
                                     Cursor="Hand" />
                             <Button Content="◐" Width="24" Height="20" FontSize="14"
                                     Background="Transparent" BorderThickness="0" Foreground="#CCFFFFFF"
-                                    Click="CycleOpacity_Click" Cursor="Hand" ToolTip="Opacity" />
+                                    Click="CycleOpacity_Click" Cursor="Hand" ToolTip="不透明度" />
 
                         </StackPanel>
 
@@ -78,42 +78,42 @@
                     </Grid.Resources>
 
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Standard:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="标准：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StandardDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right" />
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Slash:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="斩击：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SlashDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Strike:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="打击：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding StrikeDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
 
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Thrust:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="突刺：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ThrustDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
 
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Magic:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="魔力：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MagicDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
 
-                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Fire:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="火：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding FireDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
 
-                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Lightning:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="雷：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding LightningDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
 
-                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Dark:" FontSize="14" Margin="0,0,0,5"
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="暗：" FontSize="14" Margin="0,0,0,5"
                                Foreground="#CCFFFFFF" />
                     <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding DarkDefense, StringFormat={}{0:F1}%}"
                                FontSize="14" Margin="0,0,0,5" Foreground="#CCFFFFFF" HorizontalAlignment="Right"/>
