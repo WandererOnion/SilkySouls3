@@ -32,8 +32,8 @@ namespace SilkySouls3.Utilities
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to launch Dark Souls III: {ex.Message}",
-                    "Launch Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"启动《黑暗之魂3》失败：{ex.Message}",
+                    "启动错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         
@@ -56,11 +56,11 @@ namespace SilkySouls3.Utilities
                     Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath",
                         null) as string;
                 if (string.IsNullOrEmpty(steamPath))
-                    throw new FileNotFoundException("Steam installation path not found in registry.");
+                    throw new FileNotFoundException("无法在注册表中找到 Steam 安装路径。");
 
                 string configPath = Path.Combine(steamPath, @"steamapps\libraryfolders.vdf");
                 if (!File.Exists(configPath))
-                    throw new FileNotFoundException($"Steam library configuration not found at {configPath}");
+                    throw new FileNotFoundException($"在以下位置找不到 Steam 库配置文件：{configPath}");
 
                 var paths = new List<string> { steamPath };
                 var regex = new Regex(@"""path""\s*""(.+?)""");
@@ -78,10 +78,10 @@ namespace SilkySouls3.Utilities
                 }
 
                 var result = MessageBox.Show(
-                    "Dark Souls III executable could not be found automatically.\n\n" +
-                    "Please select DarkSoulsIII.exe manually.\n\n" +
-                    "Note: Certain features will not work unless the correct executable is selected.",
-                    "Executable Not Found",
+                    "无法自动找到《黑暗之魂3》的游戏程序。\n\n" +
+                    "请手动选择 DarkSoulsIII.exe。\n\n" +
+                    "注意：只有选择正确的游戏程序，部分功能才能正常使用。",
+                    "未找到游戏程序",
                     MessageBoxButton.OKCancel,
                     MessageBoxImage.Warning);
 
@@ -89,8 +89,8 @@ namespace SilkySouls3.Utilities
                 {
                     var openFileDialog = new OpenFileDialog
                     {
-                        Title = "Select Dark Souls III Executable",
-                        Filter = "Executable Files (*.exe)|*.exe",
+                        Title = "选择《黑暗之魂3》游戏程序",
+                        Filter = "可执行文件 (*.exe)|*.exe",
                         InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
                     };
 
@@ -103,7 +103,7 @@ namespace SilkySouls3.Utilities
                         return selectedPath;
                     }
 
-                    MessageBox.Show("Please select DarkSoulsIII.exe.", "Invalid File", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("请选择 DarkSoulsIII.exe。", "文件无效", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return null;
                 }
                 return null;
@@ -111,7 +111,7 @@ namespace SilkySouls3.Utilities
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error finding Dark Souls III: {ex.Message}", "Game Not Found", MessageBoxButton.YesNo,
+                MessageBox.Show($"查找《黑暗之魂3》时出错：{ex.Message}", "未找到游戏", MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
                 return null;
             }
