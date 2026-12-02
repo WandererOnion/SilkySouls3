@@ -144,12 +144,12 @@ namespace SilkySouls3.ViewModels
 
             if (_eventService.GetEvent(flagIdValue))
             {
-                EventStatusText = "True";
+                EventStatusText = "开启";
                 EventStatusColor = Brushes.Chartreuse;
             }
             else
             {
-                EventStatusText = "False";
+                EventStatusText = "关闭";
                 EventStatusColor = Brushes.Red;
             }
         }
