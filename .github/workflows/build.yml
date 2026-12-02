@@ -27,4 +27,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SilkySouls3-build
-          path: SilkySouls3/bin/Release/
+          path: SilkySouls3/bin/Release/SilkySouls3.exe
