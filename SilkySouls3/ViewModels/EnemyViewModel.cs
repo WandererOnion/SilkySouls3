@@ -34,9 +34,9 @@ namespace SilkySouls3.ViewModels
         private readonly IDlcService _dlcService;
         private readonly IStateService _stateService;
 
-        private const string BossStatusDead = "Dead";
-        private const string BossStatusAlive = "Alive";
-        private const string BossStatusFirstEncounter = "Alive, First Encounter";
+        private const string BossStatusDead = "已击败";
+        private const string BossStatusAlive = "存活";
+        private const string BossStatusFirstEncounter = "存活（首次遭遇）";
 
         private static readonly SolidColorBrush BossStatusDeadBrush =
             (SolidColorBrush)new BrushConverter().ConvertFrom("#e74c3c");
