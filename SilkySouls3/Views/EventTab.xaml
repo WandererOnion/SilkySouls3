@@ -29,7 +29,7 @@
                 Margin="0,0,0,10">
             <StackPanel Margin="10">
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                    <TextBlock Text="Event Flags"
+                    <TextBlock Text="事件旗帜"
                                FontWeight="Bold" />
 
                     <Border Background="#3498db"
@@ -38,7 +38,7 @@
                             Height="12"
                             Margin="10,0,0,0"
                             VerticalAlignment="Center"
-                            ToolTip="Get or set event by Event ID"
+                            ToolTip="通过事件ID读取或设置事件"
                             ToolTipService.InitialShowDelay='100'>
                         <TextBlock Text="i"
                                    Foreground="White"
@@ -65,31 +65,31 @@
                 </Grid>
 
                 <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
-                    <TextBlock Text="Event ID:" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Text="事件ID：" VerticalAlignment="Center" Margin="0,0,10,0" />
                     <TextBox Width="100" Text="{Binding GetFlagId}" Margin="0,0,10,0" />
 
-                    <Button Content="Get Event"
+                    <Button Content="读取事件"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Padding="10,3"
                             Margin="10,0,0,0"
                             Command="{Binding GetEventCommand}" />
 
-                    <TextBlock Text="State:" VerticalAlignment="Center" Margin="10,0,5,0" />
+                    <TextBlock Text="状态：" VerticalAlignment="Center" Margin="10,0,5,0" />
                     <TextBlock Text="{Binding EventStatusText}"
                                Foreground="{Binding EventStatusColor}"
                                VerticalAlignment="Center" Margin="5,0,10,0" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
-                    <TextBlock Text="Event ID:" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock Text="事件ID：" VerticalAlignment="Center" Margin="0,0,10,0" />
                     <TextBox Width="100" Text="{Binding SetFlagId}" Margin="0,0,10,0" />
 
                     <ComboBox Width="70" SelectedIndex="{Binding FlagStateIndex}" Margin="0,0,10,0">
-                        <ComboBoxItem Content="ON" />
-                        <ComboBoxItem Content="OFF" />
+                        <ComboBoxItem Content="开启" />
+                        <ComboBoxItem Content="关闭" />
                     </ComboBox>
 
-                    <Button Content="Set Event"
+                    <Button Content="设置事件"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Padding="10,3"
                             Margin="10,0,0,0"
@@ -104,7 +104,7 @@
                 CornerRadius="3"
                 Margin="0,0,0,10">
             <StackPanel Margin="10">
-                <TextBlock Text="Game Progression"
+                <TextBlock Text="游戏进度"
                            FontWeight="Bold"
                            Margin="0,0,0,10" />
 
@@ -119,7 +119,7 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <Button x:Name="UnlockMidirButton" Content="Unlock Midir"
+                    <Button x:Name="UnlockMidirButton" Content="解锁米狄尔"
                             Command="{Binding UnlockMidirCommand}"
                             Height="20"
                             Margin="0,5">
@@ -140,7 +140,7 @@
                 CornerRadius="3"
                 Margin="0,0,0,0">
             <StackPanel Margin="10">
-                <TextBlock Text="Move to Firelink"
+                <TextBlock Text="移动至传火祭祀场"
                            FontWeight="Bold"
                            Margin="0,0,0,10" />
 
@@ -156,14 +156,14 @@
                     </Grid.RowDefinitions>
 
                     <Button Grid.Row="0" Grid.Column="0"
-                            Content="Patches to Firelink"
+                            Content="让帕奇前往传火祭祀场"
                             Command="{Binding MovePatchesToFirelinkCommand}"
                             IsEnabled="{Binding AreOptionsEnabled}"
                             Height="20"
                             Margin="0,5,5,5" />
 
                     <Button Grid.Row="0" Grid.Column="1"
-                            Content="Greirat to Firelink"
+                            Content="让葛雷瑞特前往传火祭祀场"
                             Command="{Binding MoveToFirelinkCommand}"
                             CommandParameter="{x:Static gameIds:EventFlag.Greirat}"
                             IsEnabled="{Binding AreOptionsEnabled}"
@@ -171,7 +171,7 @@
                             Margin="5,5,0,5" />
 
                     <Button Grid.Row="1" Grid.Column="0"
-                            Content="Karla to Firelink"
+                            Content="让卡露拉前往传火祭祀场"
                             Command="{Binding MoveToFirelinkCommand}"
                             CommandParameter="{x:Static gameIds:EventFlag.Karla}"
                             IsEnabled="{Binding AreOptionsEnabled}"
@@ -179,7 +179,7 @@
                             Margin="0,5,5,5" />
 
                     <Button Grid.Row="1" Grid.Column="1"
-                            Content="Cornyx to Firelink"
+                            Content="让柯弦前往传火祭祀场"
                             Command="{Binding MoveToFirelinkCommand}"
                             CommandParameter="{x:Static gameIds:EventFlag.Cornyx}"
                             IsEnabled="{Binding AreOptionsEnabled}"
@@ -187,7 +187,7 @@
                             Margin="5,5,0,5" />
 
                     <Button Grid.Row="2" Grid.Column="0"
-                            Content="Irina to Firelink"
+                            Content="让伊莉娜前往传火祭祀场"
                             Command="{Binding MoveToFirelinkCommand}"
                             CommandParameter="{x:Static gameIds:EventFlag.Irina}"
                             IsEnabled="{Binding AreOptionsEnabled}"
@@ -195,7 +195,7 @@
                             Margin="0,5,5,5" />
 
                     <Button Grid.Row="2" Grid.Column="1"
-                            Content="Orbeck to Firelink"
+                            Content="让欧贝克前往传火祭祀场"
                             Command="{Binding MoveToFirelinkCommand}"
                             CommandParameter="{x:Static gameIds:EventFlag.Orbeck}"
                             IsEnabled="{Binding AreOptionsEnabled}"
@@ -211,11 +211,11 @@
                 Margin="0,10,0,0">
 
             <StackPanel Margin="10">
-                <CheckBox Content="Disable Events"
+                <CheckBox Content="禁用事件"
                           IsChecked="{Binding IsDisableEventsEnabled}"
                           VerticalAlignment="Center"
                           Margin="0,0,20,0" />
-                <CheckBox Content="Draw Events"
+                <CheckBox Content="绘制事件"
                           IsChecked="{Binding IsDrawEventsEnabled}"
                           VerticalAlignment="Center"
                           Margin="0,5,20,0" />
