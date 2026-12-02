@@ -13,6 +13,54 @@ namespace SilkySouls3.Utilities
 {
     public static class DataLoader
     {
+        private static readonly Lazy<Dictionary<string, string>> ItemNameTranslationMap =
+            new Lazy<Dictionary<string, string>>(LoadItemNameTranslations);
+
+        private static Dictionary<string, string> LoadItemNameTranslations()
+        {
+            var translations = new Dictionary<string, string>(StringComparer.Ordinal);
+            string data = Resources.ResourceManager.GetString("ItemNameTranslations");
+            if (string.IsNullOrWhiteSpace(data)) return translations;
+
+            using (StringReader reader = new StringReader(data))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    string[] parts = line.Split(new[] { '|' }, 3);
+                    if (parts.Length != 3) continue;
+                    translations[parts[0] + "|" + parts[1]] = parts[2];
+                }
+            }
+
+            return translations;
+        }
+
+        private static string GetItemDisplayName(string listName, int itemId, string fallback)
+        {
+            int localizedId = itemId;
+            switch (listName)
+            {
+                case "Armor":
+                    localizedId -= 0x10000000;
+                    break;
+                case "Rings":
+                    localizedId -= 0x20000000;
+                    break;
+                case "Consumables":
+                case "KeyItems":
+                case "UpgradeMaterials":
+                case "Spells":
+                    localizedId -= 0x40000000;
+                    break;
+            }
+
+            string key = listName + "|" + localizedId.ToString(CultureInfo.InvariantCulture);
+            return ItemNameTranslationMap.Value.TryGetValue(key, out string displayName)
+                ? displayName
+                : fallback;
+        }
         private static DlcRequirement ParseDlcRequirement(string value)
         {
             int requirementValue = int.Parse(value, NumberStyles.Integer, CultureInfo.InvariantCulture);
@@ -214,11 +262,13 @@ namespace SilkySouls3.Utilities
                     {
                         DlcRequirement dlcRequirement = ParseDlcRequirement(parts[0]);
 
+                        int itemId = int.Parse(parts[1], NumberStyles.HexNumber);
                         items.Add(new Item
                         {
                             DlcRequirement = dlcRequirement,
-                            Id = int.Parse(parts[1], NumberStyles.HexNumber),
+                            Id = itemId,
                             Name = parts[2],
+                            DisplayName = GetItemDisplayName(listName, itemId, parts[2]),
                             StackSize = int.Parse(parts[3]),
                             MaxStorage = int.Parse(parts[4]),
                             UpgradeType = int.Parse(parts[5]),
