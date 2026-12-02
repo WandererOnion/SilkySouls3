@@ -15,7 +15,7 @@
     </UserControl.Resources>
     <Border BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="10,10,10,5">
         <StackPanel Margin="5">
-            <TextBlock Text="Target Controls" FontWeight="Bold" Margin="0,0,0,5" />
+            <TextBlock Text="目标控制" FontWeight="Bold" Margin="0,0,0,5" />
 
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -24,7 +24,7 @@
                 </Grid.ColumnDefinitions>
 
                 <CheckBox Grid.Column="0"
-                          Content="Enable Target Options"
+                          Content="启用目标选项"
                           IsChecked="{Binding IsTargetOptionsEnabled}"
                           Margin="0,0,0,0" />
 
@@ -34,7 +34,7 @@
                             HorizontalAlignment="Right">
                     <TextBox Width="80" Margin="5,2"
                              Text="{Binding CustomHp, UpdateSourceTrigger=PropertyChanged}" />
-                    <Button Content="Set hp" Margin="1" Command="{Binding SetCustomHpCommand}">
+                    <Button Content="设置生命值" Margin="1" Command="{Binding SetCustomHpCommand}">
                         <Button.IsEnabled>
                             <MultiBinding Converter="{StaticResource BooleanAndConverter}">
                                 <Binding Path="AreOptionsEnabled" />
@@ -47,7 +47,7 @@
 
             <StackPanel Visibility="{Binding IsTargetOptionsEnabled, Converter={StaticResource BoolToVis}}">
                 <TextBlock HorizontalAlignment="Center" Margin="0,0,0,5">
-                    <Run Text="Health: " />
+                    <Run Text="生命值：" />
                     <Run Text="{Binding CurrentHealth, Mode=OneWay}" />
                     <Run Text="/" />
                     <Run Text="{Binding MaxHealth, Mode=OneWay}" />
@@ -85,7 +85,7 @@
                     </Grid.ColumnDefinitions>
 
                     <UniformGrid Grid.Column="0" Rows="1" Columns="5">
-                        <Button Content="Kill" Margin="1" Command="{Binding SetHpCommand}" CommandParameter="0">
+                        <Button Content="击杀" Margin="1" Command="{Binding SetHpCommand}" CommandParameter="0">
                             <Button.IsEnabled>
                                 <MultiBinding Converter="{StaticResource BooleanAndConverter}">
                                     <Binding Path="AreOptionsEnabled" />
@@ -127,7 +127,7 @@
                         </Button>
                     </UniformGrid>
 
-                    <CheckBox Grid.Column="1" Content="Freeze Health" Margin="10,0,0,0"
+                    <CheckBox Grid.Column="1" Content="锁定生命值" Margin="10,0,0,0"
                               IsChecked="{Binding IsFreezeHealthEnabled}">
                         <CheckBox.IsEnabled>
                             <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -145,16 +145,16 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="Show:" Margin="0,0,0,5" />
+                    <TextBlock Grid.Row="0" Text="显示：" Margin="0,0,0,5" />
 
                     <StackPanel Grid.Row="0" HorizontalAlignment="Right" Orientation="Horizontal">
-                        <CheckBox Content="Pop out Resistances"
+                        <CheckBox Content="弹出抗性窗口"
                                   IsEnabled="{Binding IsTargetOptionsEnabled}"
                                   IsChecked="{Binding IsResistancesWindowOpen}"
                                   Margin="0,2" />
                         <Border Background="#3498db" CornerRadius="10" Width="12" Height="12"
                                 Margin="5,0,0,0" VerticalAlignment="Center"
-                                ToolTip="Will only stay on top of game in windowed mode"
+                                ToolTip="仅在窗口模式下保持在游戏窗口上方"
                                 ToolTipService.InitialShowDelay='100'>
                             <TextBlock Text="i" Foreground="White" HorizontalAlignment="Center"
                                        VerticalAlignment="Center" FontWeight="Bold" FontSize="10" />
@@ -168,12 +168,12 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0" Margin="0,5,10,0">
-                            <CheckBox Content="Poise" Margin="0,5" IsChecked="{Binding ShowPoise, FallbackValue=False}" />
-                            <CheckBox Content="Bleed" Margin="0,5" IsChecked="{Binding ShowBleed, FallbackValue=False}" />
-                            <CheckBox Content="Poison" Margin="0,5" IsChecked="{Binding ShowPoison, FallbackValue=False}" />
-                            <CheckBox Content="Toxic" Margin="0,5" IsChecked="{Binding ShowToxic, FallbackValue=False}" />
-                            <CheckBox Content="Frost" Margin="0,5" IsChecked="{Binding ShowFrost, FallbackValue=False}" />
-                            <CheckBox Content="Show All" Margin="0,5" IsChecked="{Binding ShowAllResistances, FallbackValue=False}" />
+                            <CheckBox Content="韧性" Margin="0,5" IsChecked="{Binding ShowPoise, FallbackValue=False}" />
+                            <CheckBox Content="出血" Margin="0,5" IsChecked="{Binding ShowBleed, FallbackValue=False}" />
+                            <CheckBox Content="中毒" Margin="0,5" IsChecked="{Binding ShowPoison, FallbackValue=False}" />
+                            <CheckBox Content="剧毒" Margin="0,5" IsChecked="{Binding ShowToxic, FallbackValue=False}" />
+                            <CheckBox Content="冻伤" Margin="0,5" IsChecked="{Binding ShowFrost, FallbackValue=False}" />
+                            <CheckBox Content="全部显示" Margin="0,5" IsChecked="{Binding ShowAllResistances, FallbackValue=False}" />
                         </StackPanel>
 
                         <Grid Grid.Column="1" Margin="0,10,0,0">
@@ -238,7 +238,7 @@
                                                 </ControlTemplate>
                                             </ProgressBar.Template>
                                         </ProgressBar>
-                                        <TextBlock Text="IMMUNE" Foreground="White" FontWeight="Bold"
+                                        <TextBlock Text="免疫" Foreground="White" FontWeight="Bold"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsBleedImmune, Converter={StaticResource BoolToVis}}" />
                                     </Grid>
@@ -268,7 +268,7 @@
                                                 </ControlTemplate>
                                             </ProgressBar.Template>
                                         </ProgressBar>
-                                        <TextBlock Text="IMMUNE" Foreground="White" FontWeight="Bold"
+                                        <TextBlock Text="免疫" Foreground="White" FontWeight="Bold"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsPoisonImmune, Converter={StaticResource BoolToVis}}" />
                                     </Grid>
@@ -298,7 +298,7 @@
                                                 </ControlTemplate>
                                             </ProgressBar.Template>
                                         </ProgressBar>
-                                        <TextBlock Text="IMMUNE" Foreground="White" FontWeight="Bold"
+                                        <TextBlock Text="免疫" Foreground="White" FontWeight="Bold"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsToxicImmune, Converter={StaticResource BoolToVis}}" />
                                     </Grid>
@@ -327,7 +327,7 @@
                                                 </ControlTemplate>
                                             </ProgressBar.Template>
                                         </ProgressBar>
-                                        <TextBlock Text="IMMUNE" Foreground="White" FontWeight="Bold"
+                                        <TextBlock Text="免疫" Foreground="White" FontWeight="Bold"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsFrostImmune, Converter={StaticResource BoolToVis}}" />
                                     </Grid>
@@ -354,7 +354,7 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal" Margin="0,0,20,0" VerticalAlignment="Top">
-                            <TextBlock Text="Speed Modifier:" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <TextBlock Text="速度倍率：" VerticalAlignment="Center" Margin="0,0,10,0" />
                             <xctk:DoubleUpDown x:Name="SpeedUpDown"
                                                Value="{Binding TargetSpeed}"
                                                FormatString="F2" Minimum="0" Maximum="5" Increment="0.50"
@@ -370,9 +370,9 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" Margin="0,10,20,0">
-                            <TextBlock Text="Last Act: " VerticalAlignment="Center" />
+                            <TextBlock Text="上一个动作：" VerticalAlignment="Center" />
                             <TextBlock Text="{Binding LastAct}" VerticalAlignment="Center" Width="20" TextAlignment="Right" Foreground="Gold" />
-                            <TextBlock Text="Force Act: " Margin="30,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="强制动作：" Margin="30,0,10,0" VerticalAlignment="Center" />
                             <xctk:IntegerUpDown Width="50" Height="20"
                                                 Value="{Binding ForceAct, UpdateSourceTrigger=PropertyChanged}"
                                                 Minimum="0" Maximum="255" VerticalAlignment="Center">
@@ -393,7 +393,7 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" Margin="0,5,20,0">
-                            <TextBlock Text="Current Animation: " VerticalAlignment="Center" />
+                            <TextBlock Text="当前动画：" VerticalAlignment="Center" />
                             <TextBlock Text="{Binding CurrentAnimation}" VerticalAlignment="Center" Width="60"
                                        TextAlignment="Right" Foreground="Gold" Margin="5,0,15,0" />
                         </StackPanel>
@@ -411,7 +411,7 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             
-                            <CheckBox Grid.Row="0" Grid.Column="0" Content="Show Defenses" Margin="0,2,0,2"
+                            <CheckBox Grid.Row="0" Grid.Column="0" Content="显示防御力" Margin="0,2,0,2"
                                       IsChecked="{Binding IsShowDefensesEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -420,7 +420,7 @@
                                     </MultiBinding>
                                 </CheckBox.IsEnabled>
                             </CheckBox>
-                            <CheckBox Grid.Row="1" Grid.Column="0" Content="Show Active Special Effects" Margin="0,2,0,2"
+                            <CheckBox Grid.Row="1" Grid.Column="0" Content="显示当前生效的特殊效果" Margin="0,2,0,2"
                                       IsChecked="{Binding IsShowSpEffectEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -429,7 +429,7 @@
                                     </MultiBinding>
                                 </CheckBox.IsEnabled>
                             </CheckBox>
-                            <CheckBox Grid.Row="2" Grid.Column="0" Content="Repeat Last Act" Margin="0,2,0,2"
+                            <CheckBox Grid.Row="2" Grid.Column="0" Content="重复上一个动作" Margin="0,2,0,2"
                                       IsChecked="{Binding IsRepeatActEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -439,7 +439,7 @@
                                 </CheckBox.IsEnabled>
                             </CheckBox>
 
-                            <CheckBox Grid.Row="0" Grid.Column="1" Content="Freeze Target AI" Margin="10,2,0,2"
+                            <CheckBox Grid.Row="0" Grid.Column="1" Content="冻结目标AI" Margin="10,2,0,2"
                                       IsChecked="{Binding IsFreezeAiEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -448,7 +448,7 @@
                                     </MultiBinding>
                                 </CheckBox.IsEnabled>
                             </CheckBox>
-                            <CheckBox Grid.Row="1" Grid.Column="1" Content="Targeting View" Margin="10,2,0,2"
+                            <CheckBox Grid.Row="1" Grid.Column="1" Content="索敌视图" Margin="10,2,0,2"
                                       IsChecked="{Binding IsTargetingViewEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -457,7 +457,7 @@
                                     </MultiBinding>
                                 </CheckBox.IsEnabled>
                             </CheckBox>
-                            <CheckBox Grid.Row="2" Grid.Column="1" Content="No Attack" Margin="10,2,0,2"
+                            <CheckBox Grid.Row="2" Grid.Column="1" Content="无法攻击" Margin="10,2,0,2"
                                       IsChecked="{Binding IsNoAttackEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -466,7 +466,7 @@
                                     </MultiBinding>
                                 </CheckBox.IsEnabled>
                             </CheckBox>
-                            <CheckBox Grid.Row="3" Grid.Column="1" Content="No Move" Margin="10,2,0,2"
+                            <CheckBox Grid.Row="3" Grid.Column="1" Content="无法移动" Margin="10,2,0,2"
                                       IsChecked="{Binding IsNoMoveEnabled}">
                                 <CheckBox.IsEnabled>
                                     <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -480,7 +480,7 @@
                 </Grid>
 
                 <StackPanel Orientation="Horizontal" Margin="0,-10,0,0">
-                    <CheckBox Content="Disable All AI Besides Target"
+                    <CheckBox Content="禁用目标以外的所有AI"
                               Margin="20,10,0,0" IsChecked="{Binding IsDisableAllExceptTargetEnabled}">
                         <CheckBox.IsEnabled>
                             <MultiBinding Converter="{StaticResource BooleanAndConverter}">
@@ -489,13 +489,13 @@
                             </MultiBinding>
                         </CheckBox.IsEnabled>
                     </CheckBox>
-                    <TextBlock FontSize="16" Text="Dist:" Margin="40,10,0,0" />
+                    <TextBlock FontSize="16" Text="距离：" Margin="40,10,0,0" />
                     <TextBlock Text="{Binding Dist, StringFormat={}{0:F2}}" Width="40" FontSize="16"
                                TextAlignment="Right" Foreground="Gold" Margin="5,10,0,0" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Margin="20,10,0,0">
-                    <Button Content="Move target to player" Padding="8,3"
+                    <Button Content="将目标移动到玩家位置" Padding="8,3"
                             Command="{Binding MoveTargetToPlayerCommand}">
                         <Button.IsEnabled>
                             <MultiBinding Converter="{StaticResource BooleanAndConverter}">
