@@ -288,7 +288,7 @@ namespace SilkySouls3.ViewModels
             set => SetProperty(ref _selectedAutoSpawnWeapon, value);
         }
 
-        public ObservableCollection<Item> WeaponList => new ObservableCollection<Item>(_itemsByCategory["Weapons"]);
+        public ObservableCollection<Item> WeaponList => new ObservableCollection<Item>(_itemsByCategory["武器"]);
 
         #endregion
         
@@ -297,24 +297,23 @@ namespace SilkySouls3.ViewModels
 
         private void LoadData()
         {
-            Categories.Add("Ammo");
-            Categories.Add("Armor");
-            Categories.Add("Consumables");
-            Categories.Add("Key Items");
-            Categories.Add("Rings");
-            Categories.Add("Spells");
-            Categories.Add("Upgrade Materials");
-            Categories.Add("Weapons");
+            Categories.Add("弹药");
+            Categories.Add("防具");
+            Categories.Add("消耗品");
+            Categories.Add("关键物品");
+            Categories.Add("戒指");
+            Categories.Add("法术");
+            Categories.Add("强化素材");
+            Categories.Add("武器");
 
-            _itemsByCategory.Add("Ammo", new ObservableCollection<Item>(DataLoader.GetItemList("Ammo")));
-            _itemsByCategory.Add("Armor", new ObservableCollection<Item>(DataLoader.GetItemList("Armor")));
-            _itemsByCategory.Add("Consumables", new ObservableCollection<Item>(DataLoader.GetItemList("Consumables")));
-            _itemsByCategory.Add("Key Items", new ObservableCollection<Item>(DataLoader.GetItemList("KeyItems")));
-            _itemsByCategory.Add("Rings", new ObservableCollection<Item>(DataLoader.GetItemList("Rings")));
-            _itemsByCategory.Add("Spells", new ObservableCollection<Item>(DataLoader.GetItemList("Spells")));
-            _itemsByCategory.Add("Upgrade Materials",
-                new ObservableCollection<Item>(DataLoader.GetItemList("UpgradeMaterials")));
-            _itemsByCategory.Add("Weapons", new ObservableCollection<Item>(DataLoader.GetItemList("Weapons")));
+            _itemsByCategory.Add("弹药", new ObservableCollection<Item>(DataLoader.GetItemList("Ammo")));
+            _itemsByCategory.Add("防具", new ObservableCollection<Item>(DataLoader.GetItemList("Armor")));
+            _itemsByCategory.Add("消耗品", new ObservableCollection<Item>(DataLoader.GetItemList("Consumables")));
+            _itemsByCategory.Add("关键物品", new ObservableCollection<Item>(DataLoader.GetItemList("KeyItems")));
+            _itemsByCategory.Add("戒指", new ObservableCollection<Item>(DataLoader.GetItemList("Rings")));
+            _itemsByCategory.Add("法术", new ObservableCollection<Item>(DataLoader.GetItemList("Spells")));
+            _itemsByCategory.Add("强化素材", new ObservableCollection<Item>(DataLoader.GetItemList("UpgradeMaterials")));
+            _itemsByCategory.Add("武器", new ObservableCollection<Item>(DataLoader.GetItemList("Weapons")));
 
             _allItems = _itemsByCategory.Values.SelectMany(x => x).ToLookup(i => i.Name);
 
@@ -334,13 +333,13 @@ namespace SilkySouls3.ViewModels
         private void ApplyFilter()
         {
             _searchResultsCollection.Clear();
-            var searchTextLower = SearchText.ToLower();
-
             foreach (var category in _itemsByCategory)
             {
                 foreach (var item in category.Value)
                 {
-                    if (item.Name.ToLower().Contains(searchTextLower))
+                    if (item.Name.IndexOf(SearchText, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                        (!string.IsNullOrEmpty(item.DisplayName) &&
+                         item.DisplayName.IndexOf(SearchText, StringComparison.CurrentCultureIgnoreCase) >= 0))
                     {
                         item.CategoryName = category.Key;
                         _searchResultsCollection.Add(item);
