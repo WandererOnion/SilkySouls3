@@ -87,9 +87,9 @@ namespace SilkySouls3.ViewModels
             set => SetProperty(ref _items, value);
         }
 
-        private ObservableCollection<string> _loadouts;
+        private ObservableCollection<LoadoutOption> _loadouts;
 
-        public ObservableCollection<string> Loadouts
+        public ObservableCollection<LoadoutOption> Loadouts
         {
             get => _loadouts;
             private set => SetProperty(ref _loadouts, value);
@@ -322,12 +322,33 @@ namespace SilkySouls3.ViewModels
 
             LoadCustomLoadouts();
 
-            _loadouts = new ObservableCollection<string>(_loadoutTemplatesByName.Keys);
+            RefreshLoadoutOptions();
 
-            SelectedLoadoutName = Loadouts.FirstOrDefault();
+            SelectedLoadoutName = Loadouts.FirstOrDefault()?.Name;
             SelectedCategory = Categories.FirstOrDefault();
             SelectedMassSpawnCategory = Categories.FirstOrDefault();
             SelectedAutoSpawnWeapon = WeaponList.FirstOrDefault();
+        }
+
+        private void RefreshLoadoutOptions()
+        {
+            Loadouts = new ObservableCollection<LoadoutOption>(
+                _loadoutTemplatesByName.Keys.Select(name => new LoadoutOption
+                {
+                    Name = name,
+                    DisplayName = GetLoadoutDisplayName(name)
+                }));
+        }
+
+        private static string GetLoadoutDisplayName(string name)
+        {
+            return name switch
+            {
+                "Twinblades" => "佣兵对刀配装",
+                "SL1" => "1级角色（SL1）",
+                "SL1 No Upgrades" => "1级无强化配装（SL1）",
+                _ => name
+            };
         }
 
         private void ApplyFilter()
@@ -423,18 +444,12 @@ namespace SilkySouls3.ViewModels
                 }
             }
 
-            _loadouts.Clear();
-            foreach (var entry in _loadoutTemplatesByName)
-            {
-                if (!string.IsNullOrEmpty(entry.Key))
-                {
-                    _loadouts.Add(entry.Key);
-                }
-            }
+            RefreshLoadoutOptions();
 
-            if (string.IsNullOrEmpty(SelectedLoadoutName) || !_loadoutTemplatesByName.ContainsKey(SelectedLoadoutName))
+            if (string.IsNullOrEmpty(SelectedLoadoutName) ||
+                !_loadoutTemplatesByName.ContainsKey(SelectedLoadoutName))
             {
-                SelectedLoadoutName = _loadouts.FirstOrDefault();
+                SelectedLoadoutName = Loadouts.FirstOrDefault()?.Name;
             }
 
             SaveCustomLoadouts();

@@ -149,7 +149,7 @@ namespace SilkySouls3.ViewModels
             {
                 ["Player"] =
                 [
-                    new("RTSR设置", HotkeyActions.Rtsr),
+                    new("红泪石戒指血量设置", HotkeyActions.Rtsr),
                     new("最大生命值", HotkeyActions.MaxHp),
                     new("死亡", HotkeyActions.Die),
                     new("设置自定义生命值", HotkeyActions.SetCustomHp),

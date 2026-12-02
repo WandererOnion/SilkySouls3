@@ -11,6 +11,12 @@ namespace SilkySouls3.Models
         public int Quantity { get; set; } = 1; 
     }
 
+    public class LoadoutOption
+    {
+        public string Name { get; set; }
+        public string DisplayName { get; set; }
+    }
+
     public class LoadoutTemplate
     {
         public string Name { get; set; }

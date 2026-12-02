@@ -357,7 +357,9 @@
                         </Grid>
             
                         <ComboBox ItemsSource="{Binding Loadouts}"
-                                  SelectedItem="{Binding SelectedLoadoutName}"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValuePath="Name"
+                                  SelectedValue="{Binding SelectedLoadoutName}"
                                   Margin="0,0,0,5">
                         </ComboBox>
             
