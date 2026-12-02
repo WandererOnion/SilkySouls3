@@ -5,6 +5,7 @@ namespace SilkySouls3.Models
     public class ItemTemplate
     {
         public string ItemName { get; set; }
+        public string DisplayName { get; set; }
         public string Infusion { get; set; } = "Normal";
         public int Upgrade { get; set; }
         public int Quantity { get; set; } = 1; 
