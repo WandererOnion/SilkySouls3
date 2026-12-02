@@ -666,7 +666,7 @@ namespace SilkySouls3.ViewModels
             var (hp, error) = ParseCustomHp();
             if (hp == null)
             {
-                MsgBox.Show(error, "Invalid Input");
+                MsgBox.Show(error, "输入无效");
                 return;
             }
             int health = hp.Value;
