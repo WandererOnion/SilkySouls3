@@ -6,7 +6,7 @@
         Background="{StaticResource BackgroundBrush}"
         Foreground="{StaticResource TextBrush}"
         BorderBrush="{StaticResource BorderBrush}"
-        Title="Custom Loadouts" Height="600" Width="800"
+        Title="自定义配装" Height="600" Width="800"
         WindowStyle="None"
         AllowsTransparency="True"
         ResizeMode="NoResize">
@@ -41,7 +41,7 @@
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center" />
 
-                <TextBlock Text="Custom Loadouts"
+                <TextBlock Text="自定义配装"
                            Grid.Column="1"
                            HorizontalAlignment="Left"
                            VerticalAlignment="Center"
@@ -116,7 +116,7 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0"
-                                   Text="Loadout:"
+                                   Text="配装方案："
                                    VerticalAlignment="Center"
                                    Margin="0,0,5,0" />
 
@@ -127,19 +127,19 @@
                                   Margin="0,0,10,0" />
 
                         <Button Grid.Column="2"
-                                Content="New"
+                                Content="新建"
                                 Click="CreateLoadout_Click"
                                 Margin="0,0,5,0"
                                 Padding="10,3" />
 
                         <Button Grid.Column="3"
-                                Content="Rename"
+                                Content="重命名"
                                 Click="RenameLoadout_Click"
                                 Margin="0,0,5,0"
                                 Padding="10,3" />
 
                         <Button Grid.Column="4"
-                                Content="Delete"
+                                Content="删除"
                                 Click="DeleteLoadout_Click"
                                 Padding="10,3" />
                     </Grid>
@@ -162,7 +162,7 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Text="Categories" Margin="0,0,0,5" />
+                        <TextBlock Grid.Row="0" Text="分类" Margin="0,0,0,5" />
 
                         <ListBox Grid.Row="1"
                                  ItemsSource="{Binding Categories}"
@@ -201,7 +201,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Quantity:"
+                            <TextBlock Text="数量："
                                        VerticalAlignment="Center"
                                        Margin="0,0,5,0" />
                             <xctk:IntegerUpDown Grid.Column="1"
@@ -218,7 +218,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Upgrade:"
+                            <TextBlock Text="强化等级："
                                        VerticalAlignment="Center"
                                        Margin="0,0,5,0" />
                             <xctk:IntegerUpDown Grid.Column="1"
@@ -231,13 +231,13 @@
                         </Grid>
 
                         <StackPanel Grid.Row="4" Margin="0,5,0,0">
-                            <TextBlock Text="Infusion:" Margin="0,0,0,5" />
+                            <TextBlock Text="质变：" Margin="0,0,0,5" />
                             <ComboBox ItemsSource="{Binding InfusionTypes.Keys}"
                                       SelectedItem="{Binding SelectedInfusionType}"
                                       IsEnabled="{Binding CanInfuse}"
                                       Margin="0,0,0,15" />
 
-                            <Button Content="Add To Loadout"
+                            <Button Content="添加到配装"
                                     Click="AddItemToLoadout_Click"
                                     Height="25" />
                         </StackPanel>
@@ -272,7 +272,7 @@
                                                           VerticalAlignment="Center"
                                                           Margin="5,0,0,0" />
                                             <TextBlock x:Name="placeholderText"
-                                                       Text="Search items..."
+                                                       Text="搜索物品..."
                                                        VerticalAlignment="Center"
                                                        HorizontalAlignment="Left"
                                                        Margin="5,0,0,0"
@@ -381,7 +381,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Text="Current Loadout Items" Margin="0,0,0,5" />
+                        <TextBlock Grid.Row="0" Text="当前配装中的物品" Margin="0,0,0,5" />
 
                         <ListView x:Name="LoadoutItemsList"
                                   Grid.Row="1"
@@ -415,11 +415,11 @@
                         </ListView>
 
                         <StackPanel Grid.Row="2" Orientation="Horizontal">
-                            <Button Content="Remove Item"
+                            <Button Content="移除物品"
                                     Click="RemoveItemFromLoadout_Click"
                                     Padding="8,3"
                                     Margin="0,0,10,0" />
-                            <Button Content="Save"
+                            <Button Content="保存"
                                     Click="SaveButton_Click"
                                     Padding="15,3" />
                         </StackPanel>
