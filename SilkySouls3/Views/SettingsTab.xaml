@@ -24,7 +24,7 @@
 
     <Border BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="5">
         <StackPanel Margin="10">
-            <TextBlock Text="Options" FontWeight="Bold" Margin="0,0,0,10" />
+            <TextBlock Text="选项" FontWeight="Bold" Margin="0,0,0,10" />
 
             <Grid Margin="0,5,0,10">
                 <Grid.RowDefinitions>
@@ -37,18 +37,18 @@
                     <ColumnDefinition Width="Auto" MinWidth="150" />
                 </Grid.ColumnDefinitions>
 
-                <CheckBox Grid.Column="0" Content="Enable Hotkeys"
+                <CheckBox Grid.Column="0" Content="启用快捷键"
                           IsChecked="{Binding IsEnableHotkeysEnabled}" />
-                <CheckBox Grid.Row="0" Grid.Column="1" Content="Stutter Fix"
+                <CheckBox Grid.Row="0" Grid.Column="1" Content="卡顿修复"
                           IsChecked="{Binding IsStutterFixEnabled}" />
-                <CheckBox Grid.Row="0" Grid.Column="2" Content="Always On Top"
+                <CheckBox Grid.Row="0" Grid.Column="2" Content="窗口置顶"
                           IsChecked="{Binding IsAlwaysOnTopEnabled}" />
 
-                <CheckBox Grid.Row="1" Grid.Column="0" Content="Disable Menu Music"
+                <CheckBox Grid.Row="1" Grid.Column="0" Content="禁用菜单音乐"
                           IsChecked="{Binding IsDisableMenuMusicEnabled}"
                           Margin="0,10,0,0" />
 
-                <Button Grid.Row="1" Grid.Column="1" Content="Activate On Launch"
+                <Button Grid.Row="1" Grid.Column="1" Content="启动时激活"
                         Command="{Binding OpenActivateOnLaunchCommand}"
                         HorizontalAlignment="Left"
                         Padding="10,3"
@@ -62,11 +62,11 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
-                    <CheckBox Content="Hotkey Enabled Reminder"
+                    <CheckBox Content="快捷键启用提醒"
                               IsChecked="{Binding IsHotkeyReminderEnabled}" />
                     <Border Background="#3498db" CornerRadius="10" Width="12" Height="12"
                             Margin="5,0,0,0" VerticalAlignment="Center"
-                            ToolTip="Show a popup reminder when starting a new game while hotkeys are still enabled"
+                            ToolTip="开始新游戏时，如果快捷键仍处于启用状态，则弹出提醒。"
                             ToolTipService.InitialShowDelay="100">
                         <TextBlock Text="i" Foreground="White" HorizontalAlignment="Center"
                                    VerticalAlignment="Center" FontWeight="Bold" FontSize="10" />
@@ -74,7 +74,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0">
-                    <CheckBox Content="Change Default Sound"
+                    <CheckBox Content="更改默认音量"
                               IsChecked="{Binding IsDefaultSoundChangeEnabled}" />
                     <xctk:IntegerUpDown
                         Margin="5,0,0,0"
@@ -87,7 +87,7 @@
                         BorderBrush="#3F3F46" />
                     <Border Background="#3498db" CornerRadius="10" Width="12" Height="12"
                             Margin="5,0,0,0" VerticalAlignment="Center"
-                            ToolTip="Set the volume that should be used when first launching the game and the game hasn't loaded your preferences"
+                            ToolTip="首次启动游戏且游戏尚未载入个人音量设置时，使用此音量。"
                             ToolTipService.InitialShowDelay="100">
                         <TextBlock Text="i" Foreground="White" HorizontalAlignment="Center"
                                    VerticalAlignment="Center" FontWeight="Bold" FontSize="10" />
@@ -96,10 +96,10 @@
             </Grid>
 
             <Separator Margin="0,0,0,10" />
-            <TextBlock Text="Hotkey Bindings" FontWeight="Bold" Margin="0,0,0,10" />
+            <TextBlock Text="快捷键绑定" FontWeight="Bold" Margin="0,0,0,10" />
 
             <TabControl Margin="0,5,0,0">
-                <TabItem Header="Player">
+                <TabItem Header="玩家">
                     <ScrollViewer MaxHeight="370" VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding Hotkeys[Player]}"
                                       Padding="5"
@@ -112,7 +112,7 @@
                         </ItemsControl>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="Enemies">
+                <TabItem Header="敌人">
                     <ScrollViewer MaxHeight="370" VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding Hotkeys[Enemies]}"
                                       Padding="5"
@@ -125,7 +125,7 @@
                         </ItemsControl>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="Target">
+                <TabItem Header="目标">
                     <ScrollViewer MaxHeight="370" VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding Hotkeys[Target]}"
                                       Padding="5"
@@ -138,7 +138,7 @@
                         </ItemsControl>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="Utility">
+                <TabItem Header="实用工具">
                     <ScrollViewer MaxHeight="370" VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding Hotkeys[Utility]}"
                                       Padding="5"
