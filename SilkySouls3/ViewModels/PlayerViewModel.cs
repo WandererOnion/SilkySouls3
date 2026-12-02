@@ -765,7 +765,7 @@ namespace SilkySouls3.ViewModels
             var (customHp, error) = ParseCustomHp();
             if (customHp == null)
             {
-                MsgBox.Show(error, "Invalid Input");
+                MsgBox.Show(error, "输入无效");
                 return;
             }
 
@@ -809,7 +809,7 @@ namespace SilkySouls3.ViewModels
         {
             if (!uint.TryParse(ApplySpEffectInput, out var id))
             {
-                MsgBox.Show("SpEffect ID must be a number");
+                MsgBox.Show("特殊效果ID必须是数字");
                 return;
             }
             _spEffectService.ApplySpEffect(_playerService.GetPlayerIns(), id);
@@ -819,7 +819,7 @@ namespace SilkySouls3.ViewModels
         {
             if (!uint.TryParse(RemoveSpEffectInput, out var id))
             {
-                MsgBox.Show("SpEffect ID must be a number");
+                MsgBox.Show("特殊效果ID必须是数字");
                 return;
             }
             _spEffectService.RemoveSpEffect(_playerService.GetPlayerIns(), id);
