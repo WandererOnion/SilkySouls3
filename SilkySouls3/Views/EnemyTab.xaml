@@ -12,7 +12,7 @@
         <converters:StringToVisibilityConverter x:Key="NullToVisibilityConverter" />
     </UserControl.Resources>
     <TabControl Margin="5">
-        <TabItem Header="General">
+        <TabItem Header="常规">
     <StackPanel Margin="10">
 
         <Border BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="0,0,0,5">
@@ -27,21 +27,21 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Global Enemy Options" FontWeight="Bold" Margin="5,5,0,5" />
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="全局敌人选项" FontWeight="Bold" Margin="5,5,0,5" />
                 
                 <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
-                    <CheckBox Content="No Death" IsChecked="{Binding IsAllNoDeathEnabled}" Margin="5,0,0,5" />
-                    <CheckBox Content="No Damage" IsChecked="{Binding IsAllNoDamageEnabled}" Margin="5,0,0,5" />
-                    <CheckBox Content="No Move" IsChecked="{Binding IsAllNoMoveEnabled}" Margin="5,0,0,5" />
-                    <CheckBox Content="No Attack" IsChecked="{Binding IsAllNoAttackEnabled}" Margin="5,0,0,5" />
-                    <CheckBox Content="Disable AI" IsChecked="{Binding IsAllDisableAiEnabled}" Margin="5,0,0,5" />
+                    <CheckBox Content="不会死亡" IsChecked="{Binding IsAllNoDeathEnabled}" Margin="5,0,0,5" />
+                    <CheckBox Content="不受伤害" IsChecked="{Binding IsAllNoDamageEnabled}" Margin="5,0,0,5" />
+                    <CheckBox Content="无法移动" IsChecked="{Binding IsAllNoMoveEnabled}" Margin="5,0,0,5" />
+                    <CheckBox Content="无法攻击" IsChecked="{Binding IsAllNoAttackEnabled}" Margin="5,0,0,5" />
+                    <CheckBox Content="禁用AI" IsChecked="{Binding IsAllDisableAiEnabled}" Margin="5,0,0,5" />
 
                 </StackPanel>
                 
                 <StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
-                    <CheckBox Content="All Repeat Action" IsChecked="{Binding IsAllRepeatActEnabled}" Margin="0,2" />
-                    <CheckBox Content="Enemy Targeting View" IsChecked="{Binding IsTargetingViewEnabled}" Margin="0,2" />
-                    <CheckBox Content="Draw Navigation Route" IsChecked="{Binding IsDrawNavigationEnabled}" Margin="0,2" />
+                    <CheckBox Content="重复所有动作" IsChecked="{Binding IsAllRepeatActEnabled}" Margin="0,2" />
+                    <CheckBox Content="敌人索敌视图" IsChecked="{Binding IsTargetingViewEnabled}" Margin="0,2" />
+                    <CheckBox Content="显示导航路线" IsChecked="{Binding IsDrawNavigationEnabled}" Margin="0,2" />
                 </StackPanel>
                 
             </Grid>
@@ -49,47 +49,47 @@
 
         <Border BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="0,0,0,5">
             <StackPanel Margin="5">
-                <TextBlock Text="Cinder" FontWeight="Bold" Margin="0,0,0,5" />
+                <TextBlock Text="薪王化身" FontWeight="Bold" Margin="0,0,0,5" />
                 <Grid Margin="5,0,0,5">
                     <WrapPanel Orientation="Horizontal">
-                        <Button Content="Sword" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
+                        <Button Content="直剑" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding SetCinderPhaseCommand}"
                                 CommandParameter="{x:Static enums:CinderPhase.Sword}" />
-                        <Button Content="Lance" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
+                        <Button Content="枪" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding SetCinderPhaseCommand}"
                                 CommandParameter="{x:Static enums:CinderPhase.Lance}" />
-                        <Button Content="Curved" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
+                        <Button Content="曲剑" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding SetCinderPhaseCommand}"
                                 CommandParameter="{x:Static enums:CinderPhase.Curved}" />
-                        <Button Content="Staff" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
+                        <Button Content="法杖" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding SetCinderPhaseCommand}"
                                 CommandParameter="{x:Static enums:CinderPhase.Staff}" />
-                        <Button Content="Gwyn" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
+                        <Button Content="葛温" Margin="0,0,5,5" Padding="8,3" MinWidth="40"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding SetCinderPhaseCommand}"
                                 CommandParameter="{x:Static enums:CinderPhase.Gwyn}" />
                     </WrapPanel>
                     <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
-                        <Button Content="Cast Soulmass" Margin="0,0,0,3" Padding="8,3"
+                        <Button Content="施放灵魂结晶块" Margin="0,0,0,3" Padding="8,3"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding CastSoulmassCommand}" />
-                        <Button Content="Remove Soulmass" Padding="8,3"
+                        <Button Content="移除灵魂结晶块" Padding="8,3"
                                 IsEnabled="{Binding AreCinderOptionsEnabled}"
                                 Command="{Binding RemoveSoulmassCommand}" />
                     </StackPanel>
                 </Grid>
                 <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
-                    <CheckBox Content="Lock Phase" Margin="0,0,10,0" VerticalAlignment="Center"
+                    <CheckBox Content="锁定阶段" Margin="0,0,10,0" VerticalAlignment="Center"
                               IsChecked="{Binding IsCinderPhasedLocked}" />
-                    <CheckBox Content="No Stagger" Margin="0,0,10,0" VerticalAlignment="Center"
+                    <CheckBox Content="不受硬直" Margin="0,0,10,0" VerticalAlignment="Center"
                               IsChecked="{Binding IsCinderNoStaggerEnabled}" />
-                    <CheckBox Content="Endless Soulmass" Margin="0,0,10,0" VerticalAlignment="Center"
+                    <CheckBox Content="无限灵魂结晶块" Margin="0,0,10,0" VerticalAlignment="Center"
                               IsChecked="{Binding IsEndlessSoulmassEnabled}" />
-                    <CheckBox Content="No Soulmass Remove on Stagger" VerticalAlignment="Center"
+                    <CheckBox Content="硬直时不移除灵魂结晶块" VerticalAlignment="Center"
                               IsChecked="{Binding IsNoSoulmassRemoveOnStaggerEnabled}" />
                 </StackPanel>
             </StackPanel>
@@ -97,10 +97,10 @@
 
         <Border BorderThickness="1" BorderBrush="#333" CornerRadius="3">
             <StackPanel Margin="5">
-                <TextBlock Text="Halflight" FontWeight="Bold" Margin="0,0,0,5" />
+                <TextBlock Text="教堂之枪" FontWeight="Bold" Margin="0,0,0,5" />
                 <Grid Margin="5,0,0,0">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                        <TextBlock Text="Argo talk speed multiplier" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Text="阿尔戈对话速度倍率" VerticalAlignment="Center" Margin="0,0,10,0" />
                         <xctk:DecimalUpDown Value="{Binding ArgoSpeedMultiplier}"
                                             Minimum="0.1"
                                             Maximum="10.0"
@@ -109,7 +109,7 @@
                                             Width="80"
                                             VerticalAlignment="Center" />
                     </StackPanel>
-                    <Button Content="Place Prism Stones"
+                    <Button Content="放置棱彩石"
                             Command="{Binding PlacePrismStonesCommand}"
                             IsEnabled="{Binding CanPlacePrismStones}"
                             HorizontalAlignment="Right"
@@ -128,8 +128,8 @@
 
             <Border Grid.Column="0" BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="0,5,0,5">
                 <StackPanel Margin="5">
-                    <TextBlock Text="Pontiff" FontWeight="Bold" Margin="0,0,0,5" />
-                    <CheckBox Content="Prevent Clone Summon"
+                    <TextBlock Text="教宗沙力万" FontWeight="Bold" Margin="0,0,0,5" />
+                    <CheckBox Content="阻止召唤分身"
                               IsChecked="{Binding IsPontiffNoCloneEnabled}" Margin="5,0,0,0" />
                 </StackPanel>
             </Border>
@@ -137,8 +137,8 @@
             <Border Grid.Column="1" BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="0,5,0,5"
                     IsEnabled="{Binding AreOceirosOptionsEnabled}">
                 <StackPanel Margin="5">
-                    <TextBlock Text="Oceiros" FontWeight="Bold" Margin="0,0,0,5" />
-                    <Button Content="Phase 2" Padding="8,3" Margin="5,0,0,0" HorizontalAlignment="Left"
+                    <TextBlock Text="妖王欧斯罗艾斯" FontWeight="Bold" Margin="0,0,0,5" />
+                    <Button Content="第二阶段" Padding="8,3" Margin="5,0,0,0" HorizontalAlignment="Left"
                             Command="{Binding ForceOceirosPhaseTwoCommand}" />
                 </StackPanel>
             </Border>
@@ -146,8 +146,8 @@
             <Border Grid.Column="2" BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="0,5,0,5"
                     IsEnabled="{Binding AreKingOfTheStormOptionsEnabled}">
                 <StackPanel Margin="5">
-                    <TextBlock Text="Nameless" FontWeight="Bold" Margin="0,0,0,5" />
-                    <Button Content="Skip Phase 1" Padding="8,3" Margin="5,0,0,0" HorizontalAlignment="Left"
+                    <TextBlock Text="无名王者" FontWeight="Bold" Margin="0,0,0,5" />
+                    <Button Content="跳过第一阶段" Padding="8,3" Margin="5,0,0,0" HorizontalAlignment="Left"
                             Command="{Binding SkipKingOfTheStormCommand}" />
                 </StackPanel>
             </Border>
@@ -164,7 +164,7 @@
             <Border Grid.Column="0" BorderThickness="1" BorderBrush="#333" CornerRadius="3" Margin="0,0,5,0"
                     IsEnabled="{Binding AreDsaOptionsEnabled}">
                 <StackPanel Margin="5">
-                    <TextBlock Text="DSA" FontWeight="Bold" Margin="0,0,0,5" />
+                    <TextBlock Text="猎龙铠甲" FontWeight="Bold" Margin="0,0,0,5" />
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -174,25 +174,25 @@
                             <ColumnDefinition Width="80" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Left Side:" VerticalAlignment="Center"
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="左侧：" VerticalAlignment="Center"
                                    Margin="5,0,5,5" />
                         <ComboBox Grid.Row="0" Grid.Column="1"
                                   SelectedIndex="{Binding SelectedLeftButterflyAnimation}"
                                   Margin="0,0,0,5" Width="120" HorizontalAlignment="Left">
-                            <ComboBoxItem Content="None" />
-                            <ComboBoxItem Content="Small Meatballs" />
-                            <ComboBoxItem Content="Laser" />
-                            <ComboBoxItem Content="Big Meatball" />
+                            <ComboBoxItem Content="无" />
+                            <ComboBoxItem Content="小型肉弹" />
+                            <ComboBoxItem Content="激光" />
+                            <ComboBoxItem Content="大型肉弹" />
                         </ComboBox>
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Right Side:" VerticalAlignment="Center"
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="右侧：" VerticalAlignment="Center"
                                    Margin="5,0,5,0" />
                         <ComboBox Grid.Row="1" Grid.Column="1"
                                   SelectedIndex="{Binding SelectedRightButterflyAnimation}"
                                   Width="120" HorizontalAlignment="Left">
-                            <ComboBoxItem Content="None" />
-                            <ComboBoxItem Content="Small Meatballs" />
-                            <ComboBoxItem Content="Laser" />
-                            <ComboBoxItem Content="Big Meatball" />
+                            <ComboBoxItem Content="无" />
+                            <ComboBoxItem Content="小型肉弹" />
+                            <ComboBoxItem Content="激光" />
+                            <ComboBoxItem Content="大型肉弹" />
                         </ComboBox>
                     </Grid>
                 </StackPanel>
@@ -200,15 +200,15 @@
 
             <Border Grid.Column="1" BorderThickness="1" BorderBrush="#333" CornerRadius="3">
                 <StackPanel Margin="5">
-                    <TextBlock Text="Deacons" FontWeight="Bold" Margin="0,0,0,5" />
-                    <Button Content="Phase 2" Padding="8,3" Margin="0,0,0,5" HorizontalAlignment="Left"
+                    <TextBlock Text="幽邃主教群" FontWeight="Bold" Margin="0,0,0,5" />
+                    <Button Content="第二阶段" Padding="8,3" Margin="0,0,0,5" HorizontalAlignment="Left"
                             IsEnabled="{Binding AreDeaconsOptionsEnabled}"
                             Command="{Binding DeaconsPhase2Command}" />
-                    <Button Content="Phase 2 (Move deacons to other side)" Padding="8,3" Margin="0,0,0,5"
+                    <Button Content="第二阶段（将主教移动到另一侧）" Padding="8,3" Margin="0,0,0,5"
                             HorizontalAlignment="Left"
                             IsEnabled="{Binding AreDeaconsOptionsEnabled}"
                             Command="{Binding DeaconsPhase2WithMoveCommand}" />
-                    <Button Content="Drop 10 skulls at fog" Padding="8,3" HorizontalAlignment="Left"
+                    <Button Content="在雾门处放下10个头骨" Padding="8,3" HorizontalAlignment="Left"
                             IsEnabled="{Binding CanDropDeaconSkulls}"
                             Command="{Binding DropDeaconSkullsCommand}" />
                 </StackPanel>
@@ -217,7 +217,7 @@
 
     </StackPanel>
         </TabItem>
-        <TabItem Header="Boss Revives">
+        <TabItem Header="Boss复活">
             <Grid Margin="10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -236,7 +236,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="Areas" Margin="0,0,0,5" />
+                    <TextBlock Grid.Row="0" Text="区域" Margin="0,0,0,5" />
 
                     <ListBox Grid.Row="1"
                              ItemsSource="{Binding Areas}"
@@ -298,7 +298,7 @@
                                                   VerticalScrollBarVisibility="Hidden"
                                                   VerticalAlignment="Center"
                                                   Margin="5,0,0,0" />
-                                    <TextBlock Text="Search bosses..."
+                                    <TextBlock Text="搜索Boss..."
                                                VerticalAlignment="Center"
                                                HorizontalAlignment="Left"
                                                Margin="5,0,0,0"
@@ -420,7 +420,7 @@
                                     Margin="10,0,0,5"
                                     Visibility="{Binding SelectedBossStatus,
                              Converter={StaticResource NullToVisibilityConverter}}">
-                            <TextBlock Text="Status: " FontWeight="SemiBold" FontSize="12" />
+                            <TextBlock Text="状态：" FontWeight="SemiBold" FontSize="12" />
                             <TextBlock Text="{Binding SelectedBossStatus}" FontWeight="Bold" FontSize="12"
                                        Foreground="{Binding SelectedBossStatusColor}" />
                         </StackPanel>
@@ -432,15 +432,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <Button Grid.Column="0" Content="Revive Boss"
+                            <Button Grid.Column="0" Content="复活Boss"
                                     Command="{Binding ReviveBossCommand}"
                                     IsEnabled="{Binding AreOptionsEnabled}"
                                     Margin="0,2,20,2" />
-                            <Button Grid.Column="1" Content="Revive Boss as First Encounter"
+                            <Button Grid.Column="1" Content="以首次遭遇状态复活Boss"
                                     Command="{Binding ReviveBossFirstEncounterCommand}"
                                     IsEnabled="{Binding AreOptionsEnabled}"
                                     Margin="0,2,20,2" />
-                            <CheckBox Grid.Column="2" Content="Rest on Revive"
+                            <CheckBox Grid.Column="2" Content="复活后休息"
                                       IsChecked="{Binding IsRestOnReviveEnabled}"
                                       Margin="0,2" />
                         </Grid>
