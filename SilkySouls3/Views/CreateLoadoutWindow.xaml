@@ -356,7 +356,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
 
-                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
 
                                             <TextBlock Grid.Column="1"
                                                        Text="{Binding CategoryName}"
@@ -397,7 +397,7 @@
                                             <RowDefinition Height="Auto" />
                                         </Grid.RowDefinitions>
                                         <StackPanel Grid.Row="0" Orientation="Horizontal">
-                                            <TextBlock Text="{Binding ItemName}" />
+                                            <TextBlock Text="{Binding DisplayName}" />
                                             <TextBlock Text=" (x" Margin="3,0,0,0" />
                                             <TextBlock Text="{Binding Quantity}" />
                                             <TextBlock Text=")" />
